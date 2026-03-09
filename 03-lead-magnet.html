@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Magnet Template — Incremental Index Solutions / P-Win MAX</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --teal: #1a6b6b;
+    --teal-light: #e6f4f4;
+    --gold: #d4a843;
+    --gold-bg: #fffbf0;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --mid: #5a6a72;
+    --rule: #dde3e3;
+    --accent: #0d4a4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--ink); }
+
+  /* MASTHEAD */
+  .masthead {
+    background: var(--accent);
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    min-height: 180px;
+    overflow: hidden;
+  }
+  .masthead-left { padding: 2.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .brand-name { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .masthead h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); color: #fff; line-height: 1.15; font-weight: 600; }
+  .masthead-sub { margin-top: 0.75rem; font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+  .masthead-right { background: var(--teal); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; gap: 0.4rem; }
+  .doc-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .doc-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: rgba(255,255,255,0.12); font-weight: 700; line-height: 1; }
+  .doc-title { font-size: 0.75rem; color: rgba(255,255,255,0.6); text-align: center; font-weight: 300; }
+
+  /* INTRO BAR */
+  .intro-bar { background: var(--gold); padding: 0.85rem 3rem; }
+  .intro-bar p { font-size: 0.85rem; color: var(--ink); font-weight: 400; line-height: 1.5; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  .section {
+    margin-top: 2.5rem;
+    opacity: 0; transform: translateY(16px);
+    animation: rise 0.45s ease forwards;
+  }
+  .section:nth-child(1){animation-delay:.05s}.section:nth-child(2){animation-delay:.1s}
+  .section:nth-child(3){animation-delay:.15s}.section:nth-child(4){animation-delay:.2s}
+  .section:nth-child(5){animation-delay:.25s}.section:nth-child(6){animation-delay:.3s}
+  @keyframes rise { to { opacity:1; transform:translateY(0); } }
+
+  .section-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.65rem; margin-bottom: 1.25rem; }
+  .sec-num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--teal); opacity: 0.45; line-height: 1; }
+  .sec-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); }
+  .sec-note { margin-left: auto; font-size: 0.72rem; color: var(--mid); font-weight: 300; }
+
+  .label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; margin-top: 1.25rem; }
+  .label:first-child { margin-top: 0; }
+
+  /* MAGNET CARDS */
+  .magnet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .magnet-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .magnet-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+  .magnet-card-header {
+    padding: 1rem 1.25rem;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .magnet-icon { font-size: 1.4rem; }
+  .magnet-card-header h3 { font-size: 0.9rem; font-weight: 500; color: #fff; }
+  .magnet-card-header span { font-size: 0.7rem; color: rgba(255,255,255,0.45); display: block; margin-top: 0.1rem; }
+  .magnet-card-body { padding: 1.25rem; }
+  .magnet-card-body p { font-size: 0.85rem; line-height: 1.65; color: var(--mid); }
+  .magnet-tag { display: inline-block; margin-top: 0.75rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); background: var(--teal-light); padding: 0.2rem 0.5rem; border-radius: 2px; }
+
+  /* TEMPLATE PREVIEW */
+  .template-frame {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .tf-header {
+    background: var(--teal);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tf-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: #fff; }
+  .tf-header span { font-size: 0.7rem; color: rgba(255,255,255,0.55); }
+  .tf-body { padding: 1.5rem 1.75rem; }
+
+  /* PIPELINE TABLE */
+  .pipeline-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .pipeline-table th {
+    background: var(--ink); color: rgba(255,255,255,0.7);
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.65rem 0.85rem; text-align: left;
+  }
+  .pipeline-table td { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--mid); }
+  .pipeline-table tr:last-child td { border-bottom: none; }
+  .pipeline-table tr:nth-child(even) td { background: var(--cream); }
+  .placeholder { display: inline-block; background: var(--rule); border-radius: 2px; height: 12px; width: 80px; vertical-align: middle; }
+  .placeholder.sm { width: 50px; }
+  .placeholder.lg { width: 110px; }
+  .pwin-pill { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 10px; }
+  .pwin-high { background: #e6f4ec; color: #1a6b3a; }
+  .pwin-med { background: var(--gold-bg); color: #8a6a00; }
+  .pwin-low { background: #faeaea; color: #8a1a1a; }
+
+  /* SURVEY PREVIEW */
+  .survey-frame {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .sf-header { background: var(--gold); padding: 1.25rem 1.75rem; }
+  .sf-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .sf-header p { font-size: 0.78rem; color: rgba(15,25,35,0.65); margin-top: 0.2rem; }
+  .sf-body { padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .q-block {}
+  .q-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.3rem; }
+  .q-text { font-size: 0.92rem; font-weight: 500; color: var(--ink); margin-bottom: 0.6rem; line-height: 1.4; }
+  .q-qualify { font-size: 0.72rem; color: var(--teal); font-style: italic; margin-bottom: 0.5rem; }
+  .radio-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .radio-opt {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.85rem; color: var(--mid);
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--cream);
+  }
+  .radio-circle { width: 14px; height: 14px; border: 1.5px solid var(--mid); border-radius: 50%; flex-shrink: 0; }
+  .radio-opt.qualify-flag { border-color: var(--teal); background: var(--teal-light); }
+  .radio-opt.qualify-flag .radio-circle { border-color: var(--teal); }
+  .radio-opt.qualify-flag span { color: var(--accent); font-weight: 500; }
+  .flag-tag { margin-left: auto; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); background: #fff; padding: 0.1rem 0.35rem; border-radius: 2px; border: 1px solid var(--teal); }
+
+  .sf-footer { background: var(--ink); padding: 1rem 1.75rem; display: flex; justify-content: space-between; align-items: center; }
+  .sf-footer p { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+  .submit-btn { background: var(--gold); color: var(--ink); font-size: 0.8rem; font-weight: 600; padding: 0.55rem 1.25rem; border-radius: 2px; border: none; cursor: pointer; }
+
+  /* OPT-IN PAGE */
+  .optin-frame {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .optin-hero {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .optin-tag { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .optin-hero h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #fff; font-weight: 700; line-height: 1.25; margin-bottom: 0.75rem; }
+  .optin-hero p { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.6; max-width: 420px; margin: 0 auto; }
+  .optin-body { padding: 2rem; }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .bullets li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.88rem; line-height: 1.5; }
+  .bullet-tick { color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .optin-form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .form-field label { font-size: 0.72rem; font-weight: 500; color: var(--mid); }
+  .form-input { padding: 0.6rem 0.85rem; border: 1px solid var(--rule); border-radius: 3px; font-size: 0.85rem; color: var(--mid); background: var(--cream); font-family: 'Outfit', sans-serif; }
+  .form-submit { background: var(--gold); color: var(--ink); font-size: 0.9rem; font-weight: 600; padding: 0.8rem; border-radius: 3px; border: none; cursor: pointer; font-family: 'Outfit', sans-serif; text-align: center; }
+  .form-disclaimer { font-size: 0.72rem; color: var(--mid); text-align: center; line-height: 1.5; }
+
+  /* STRATEGY TABLE */
+  .strat-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .strat-table th { background: var(--ink); color: rgba(255,255,255,0.75); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.75rem 1rem; text-align: left; }
+  .strat-table td { padding: 0.75rem 1rem; font-size: 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.5; }
+  .strat-table tr:last-child td { border-bottom: none; }
+  .strat-table tr:nth-child(even) td { background: var(--cream); }
+  .strat-table td:first-child { font-weight: 500; color: var(--accent); white-space: nowrap; }
+
+  footer { background: var(--accent); color: rgba(255,255,255,0.5); text-align: center; padding: 1.5rem; font-size: 0.78rem; margin-top: 3rem; }
+  footer strong { color: var(--gold); }
+
+  @media(max-width:640px){
+    .masthead { grid-template-columns: 1fr; }
+    .masthead-right { display: none; }
+    .masthead-left, .intro-bar { padding: 2rem 1.5rem; }
+    .magnet-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-left">
+    <div class="brand-name">Incremental Index Solutions · P-Win MAX</div>
+    <h1>Lead Magnet<br>Templates</h1>
+    <p class="masthead-sub">Pipeline tracker · Qualification survey · Opt-in page copy</p>
+  </div>
+  <div class="masthead-right">
+    <span class="doc-badge">Document</span>
+    <div class="doc-num">03</div>
+    <div class="doc-title">Lead Magnet Templates</div>
+  </div>
+</div>
+
+<div class="intro-bar">
+  <p>Your lead magnets serve two purposes: <strong>deliver immediate value</strong> (so the download feels worth giving an email for) and <strong>qualify the lead</strong> (so you know who's worth following up with). Both templates below are designed to do both.</p>
+</div>
+
+<div class="container">
+
+  <!-- MAGNET OPTIONS -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Your Two Lead Magnets</h2>
+      <span class="sec-note">Offer both — they attract different stages of buyer</span>
+    </div>
+    <div class="magnet-grid">
+      <div class="magnet-card">
+        <div class="magnet-card-header">
+          <span class="magnet-icon">📊</span>
+          <div>
+            <h3>P-Win Pipeline Tracker</h3>
+            <span>Template giveaway — Google Sheet or PDF</span>
+          </div>
+        </div>
+        <div class="magnet-card-body">
+          <p>A ready-to-use pipeline management template that helps BD professionals track deals, score probability of win, and prioritize effort. Simple, useful, immediately applicable — the gold standard lead magnet.</p>
+          <p style="margin-top:0.75rem;">Attracts: <strong>Active BD practitioners</strong> with live deals to manage. These are your warmest leads — they have an immediate, tangible problem.</p>
+          <span class="magnet-tag">Template → Email capture</span>
+        </div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-card-header">
+          <span class="magnet-icon">🎯</span>
+          <div>
+            <h3>BD Diagnostic Survey</h3>
+            <span>Survey giveaway — Tally.so (free)</span>
+          </div>
+        </div>
+        <div class="magnet-card-body">
+          <p>A short survey that helps prospects identify weaknesses in their current BD approach — and positions you as the logical solution. You collect name, email, company, and qualifying answers in one step.</p>
+          <p style="margin-top:0.75rem;">Attracts: <strong>Decision-makers with a BD problem</strong> who aren't sure what to fix. Your ideal consulting buyer.</p>
+          <span class="magnet-tag">Survey → Qualified lead</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIPELINE TEMPLATE PREVIEW -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Lead Magnet A: P-Win Pipeline Tracker</h2>
+      <span class="sec-note">Recreate in Google Sheets · Share via Drive link</span>
+    </div>
+    <div class="template-frame">
+      <div class="tf-header">
+        <h3>P-Win MAX · Pipeline Tracker</h3>
+        <span>By Incremental Index Solutions — Free Resource</span>
+      </div>
+      <div class="tf-body">
+        <table class="pipeline-table">
+          <thead>
+            <tr>
+              <th>Opportunity</th>
+              <th>Company</th>
+              <th>Contact</th>
+              <th>Stage</th>
+              <th>Est. Value</th>
+              <th>P-Win Score</th>
+              <th>Next Action</th>
+              <th>Due Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td>Proposal</td>
+              <td><span class="placeholder sm"></span></td>
+              <td><span class="pwin-pill pwin-high">High</span></td>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder sm"></span></td>
+            </tr>
+            <tr>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td>Qualified</td>
+              <td><span class="placeholder sm"></span></td>
+              <td><span class="pwin-pill pwin-med">Medium</span></td>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder sm"></span></td>
+            </tr>
+            <tr>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td>Discovery</td>
+              <td><span class="placeholder sm"></span></td>
+              <td><span class="pwin-pill pwin-low">Low</span></td>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder sm"></span></td>
+            </tr>
+            <tr>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td><span class="placeholder"></span></td>
+              <td>Outreach</td>
+              <td><span class="placeholder sm"></span></td>
+              <td><span class="pwin-pill pwin-med">Medium</span></td>
+              <td><span class="placeholder lg"></span></td>
+              <td><span class="placeholder sm"></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.78rem;color:var(--mid);margin-top:1rem;line-height:1.5;">
+          <strong>P-Win Score</strong> is calculated from 5 factors: Budget confirmed · Decision-maker access · Timeline defined · Competitive position · Relationship strength. Each scored 1–5 → total maps to High / Medium / Low.
+        </p>
+      </div>
+    </div>
+    <div class="label" style="margin-top:1.25rem;">How to Deliver This</div>
+    <table class="strat-table">
+      <thead><tr><th>Step</th><th>Action</th><th>Tool (Free)</th></tr></thead>
+      <tbody>
+        <tr><td>1. Build it</td><td>Create the tracker in Google Sheets with the columns above. Add a second tab: "P-Win Scoring Guide" explaining the 5 factors.</td><td>Google Sheets</td></tr>
+        <tr><td>2. Host it</td><td>Set the Google Sheet to "Anyone with the link can view". Copy the share link.</td><td>Google Drive</td></tr>
+        <tr><td>3. Gate it</td><td>Create a Tally.so form asking for name + email, then redirect to the Google Sheet link on submit.</td><td>Tally.so</td></tr>
+        <tr><td>4. Promote it</td><td>Pin the Tally form link in your LinkedIn Featured section + mention in every P-Win MAX issue.</td><td>LinkedIn</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SURVEY PREVIEW -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Lead Magnet B: BD Diagnostic Survey</h2>
+      <span class="sec-note">Build in Tally.so — free, no-code</span>
+    </div>
+    <div class="survey-frame">
+      <div class="sf-header">
+        <h3>BD Diagnostic: Where Is Your Pipeline Leaking?</h3>
+        <p>5 questions · 3 minutes · Get your free P-Win score + personalized recommendations</p>
+      </div>
+      <div class="sf-body">
+
+        <div class="q-block">
+          <div class="q-label">Question 1 of 5 · Contact Info</div>
+          <div class="q-text">What's your name, email, and company?</div>
+          <div class="radio-group">
+            <div class="radio-opt"><div class="radio-circle"></div><span>[Name field]</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>[Email field]</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>[Company name field]</span></div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-label">Question 2 of 5 · Qualify: Role</div>
+          <div class="q-text">Which best describes your role?</div>
+          <div class="q-qualify">⚑ Qualifying question — flags decision-makers for follow-up</div>
+          <div class="radio-group">
+            <div class="radio-opt qualify-flag"><div class="radio-circle"></div><span>Founder / CEO / President</span><span class="flag-tag">Hot lead</span></div>
+            <div class="radio-opt qualify-flag"><div class="radio-circle"></div><span>VP / Director of BD or Sales</span><span class="flag-tag">Hot lead</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>BD Manager / Account Executive</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>Other</span></div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-label">Question 3 of 5 · Qualify: Budget</div>
+          <div class="q-text">If the right BD solution existed, what would your organization invest to fix it this year?</div>
+          <div class="q-qualify">⚑ Qualifying question — reveals budget range</div>
+          <div class="radio-group">
+            <div class="radio-opt"><div class="radio-circle"></div><span>We're not currently budgeting for this</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>Under $10,000</span></div>
+            <div class="radio-opt qualify-flag"><div class="radio-circle"></div><span>$10,000 – $50,000</span><span class="flag-tag">Qualified</span></div>
+            <div class="radio-opt qualify-flag"><div class="radio-circle"></div><span>$50,000+</span><span class="flag-tag">Hot lead</span></div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-label">Question 4 of 5 · Pain Point</div>
+          <div class="q-text">What's your biggest BD challenge right now?</div>
+          <div class="radio-group">
+            <div class="radio-opt"><div class="radio-circle"></div><span>Not enough leads entering the pipeline</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>Deals stall or go dark after initial contact</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>We don't have a defined BD process at all</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>We win deals but can't scale the approach</span></div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-label">Question 5 of 5 · Qualify: Timeline</div>
+          <div class="q-text">How urgently are you looking to address your BD challenges?</div>
+          <div class="q-qualify">⚑ Qualifying question — reveals intent and timing</div>
+          <div class="radio-group">
+            <div class="radio-opt"><div class="radio-circle"></div><span>Just researching for now</span></div>
+            <div class="radio-opt"><div class="radio-circle"></div><span>In the next 6–12 months</span></div>
+            <div class="radio-opt qualify-flag"><div class="radio-circle"></div><span>In the next 1–3 months</span><span class="flag-tag">Qualified</span></div>
+            <div class="radio-opt qualify-flag"><div class="radio-circle"></div><span>Now — we need help immediately</span><span class="flag-tag">Hot lead</span></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="sf-footer">
+        <p>Powered by Tally.so · Free to build</p>
+        <button class="submit-btn">Get My BD Score →</button>
+      </div>
+    </div>
+    <div class="label" style="margin-top:1.25rem;">Lead Qualification Logic</div>
+    <table class="strat-table">
+      <thead><tr><th>Signal</th><th>What It Means</th><th>Your Follow-Up</th></tr></thead>
+      <tbody>
+        <tr><td>Founder/C-suite + $10K+ budget + immediate timeline</td><td>Hot lead — decision-maker with money and urgency</td><td>Personalized DM within 24 hours</td></tr>
+        <tr><td>Director-level + mid budget + 1–3 months</td><td>Warm lead — qualified but needs nurturing</td><td>Add to email list, send P-Win MAX, follow on LinkedIn</td></tr>
+        <tr><td>Manager-level + no budget + researching</td><td>Not yet qualified — but worth nurturing</td><td>Stay in newsletter, no direct outreach yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OPT-IN PAGE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Opt-In Landing Page Copy</h2>
+      <span class="sec-note">Use on Carrd.co or Beehiiv · Takes 30 min to build</span>
+    </div>
+    <div class="optin-frame">
+      <div class="optin-hero">
+        <div class="optin-tag">Free from Incremental Index Solutions</div>
+        <h2>Stop Guessing.<br>Start Winning More Business.</h2>
+        <p>Get the free P-Win Pipeline Tracker used by BD professionals to prioritize deals, score opportunities, and close more — consistently.</p>
+      </div>
+      <div class="optin-body">
+        <ul class="bullets">
+          <li><span class="bullet-tick">✓</span>Ready-to-use pipeline tracker — just open and add your deals</li>
+          <li><span class="bullet-tick">✓</span>Built-in P-Win scoring system to rank every opportunity</li>
+          <li><span class="bullet-tick">✓</span>Scoring guide: know exactly which deals deserve your attention</li>
+          <li><span class="bullet-tick">✓</span>Free subscription to P-Win MAX — weekly BD strategies delivered to LinkedIn</li>
+        </ul>
+        <div class="optin-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>First Name</label>
+              <div class="form-input" style="color:#bbb;">Your first name</div>
+            </div>
+            <div class="form-field">
+              <label>Work Email</label>
+              <div class="form-input" style="color:#bbb;">your@company.com</div>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Company Name <span style="color:var(--mid);font-weight:300;">(optional)</span></label>
+            <div class="form-input" style="color:#bbb;">Your company</div>
+          </div>
+          <div class="form-submit">Send Me the Free Tracker →</div>
+          <p class="form-disclaimer">No spam. Unsubscribe anytime. By submitting you'll also receive P-Win MAX, the weekly BD newsletter by Incremental Index Solutions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMOTION STRATEGY -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">How to Promote Your Lead Magnets</h2>
+    </div>
+    <table class="strat-table">
+      <thead><tr><th>Channel</th><th>Tactic</th><th>Frequency</th></tr></thead>
+      <tbody>
+        <tr><td>LinkedIn Profile</td><td>Pin opt-in link in Featured section with "Free download" label</td><td>Permanent</td></tr>
+        <tr><td>P-Win MAX Newsletter</td><td>Include CTA block in every issue linking to the tracker or survey</td><td>Every issue</td></tr>
+        <tr><td>LinkedIn Posts</td><td>Create a "value post" teaching 1 thing from the template — end with "full tracker in bio"</td><td>1–2x/month</td></tr>
+        <tr><td>LinkedIn Comments</td><td>When you see posts about BD struggles, offer the free resource in comments</td><td>Daily</td></tr>
+        <tr><td>Direct Outreach</td><td>When connecting with prospects, mention the free tool in your note — not a sales pitch</td><td>With every new connection</td></tr>
+        <tr><td>LinkedIn DMs</td><td>When a post gets high engagement, DM people who commented: "Happy to send you the template"</td><td>After viral posts</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Incremental Index Solutions</strong> &nbsp;·&nbsp; P-Win MAX Newsletter &nbsp;·&nbsp; Document 3 of 3: Lead Magnet Templates
+</footer>
+</body>
+</html>

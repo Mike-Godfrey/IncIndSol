@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-Win MAX — Newsletter Template | Incremental Index Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --teal: #1a6b6b;
+    --teal-light: #e6f4f4;
+    --gold: #d4a843;
+    --gold-bg: #fffbf0;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --mid: #5a6a72;
+    --rule: #dde3e3;
+    --accent: #0d4a4a;
+    --red: #c0392b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--ink); }
+
+  /* MASTHEAD */
+  .masthead {
+    background: var(--accent);
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    min-height: 180px;
+    overflow: hidden;
+  }
+  .masthead-left { padding: 2.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .brand-name { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .masthead h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); color: #fff; line-height: 1.15; font-weight: 600; }
+  .masthead-sub { margin-top: 0.75rem; font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+  .masthead-right { background: var(--teal); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; gap: 0.4rem; }
+  .doc-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .doc-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: rgba(255,255,255,0.12); font-weight: 700; line-height: 1; }
+  .doc-title { font-size: 0.75rem; color: rgba(255,255,255,0.6); text-align: center; font-weight: 300; }
+
+  /* INTRO BAR */
+  .intro-bar {
+    background: var(--gold);
+    padding: 0.85rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .intro-bar p { font-size: 0.85rem; color: var(--ink); font-weight: 400; line-height: 1.5; }
+  .intro-bar strong { font-weight: 600; }
+
+  /* CONTAINER */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  .section {
+    margin-top: 2.5rem;
+    opacity: 0; transform: translateY(16px);
+    animation: rise 0.45s ease forwards;
+  }
+  .section:nth-child(1){animation-delay:.05s}.section:nth-child(2){animation-delay:.1s}
+  .section:nth-child(3){animation-delay:.15s}.section:nth-child(4){animation-delay:.2s}
+  .section:nth-child(5){animation-delay:.25s}.section:nth-child(6){animation-delay:.3s}
+  .section:nth-child(7){animation-delay:.35s}
+  @keyframes rise { to { opacity:1; transform:translateY(0); } }
+
+  .section-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.65rem; margin-bottom: 1.25rem; }
+  .sec-num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--teal); opacity: 0.45; line-height: 1; }
+  .sec-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); }
+  .sec-note { margin-left: auto; font-size: 0.72rem; color: var(--mid); font-weight: 300; }
+
+  .label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; margin-top: 1.25rem; }
+  .label:first-child { margin-top: 0; }
+
+  /* NEWSLETTER PREVIEW */
+  .newsletter-frame {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  /* NL HEADER */
+  .nl-header {
+    background: var(--ink);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nl-logo-area {}
+  .nl-logo-tag { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.2rem; }
+  .nl-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: #fff; font-weight: 700; letter-spacing: 0.02em; }
+  .nl-name span { color: var(--gold); }
+  .nl-meta { text-align: right; }
+  .nl-issue { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-bottom: 0.2rem; }
+  .nl-date { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+
+  /* NL SUBJECT LINE */
+  .nl-subject {
+    background: var(--teal);
+    padding: 0.75rem 2rem;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nl-subject p { font-size: 1rem; color: #fff; font-weight: 500; }
+  .nl-subject span { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-left: 0.5rem; }
+
+  /* NL BODY */
+  .nl-body { padding: 2rem; }
+
+  .nl-hook {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .nl-intro {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+    border-left: 2px solid var(--rule);
+    padding-left: 1rem;
+  }
+
+  .nl-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .nl-divider hr { flex: 1; border: none; border-top: 1px solid var(--rule); }
+  .nl-divider span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); white-space: nowrap; }
+
+  .nl-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nl-section-title::after { content: ''; flex: 1; height: 1px; background: var(--teal-light); }
+
+  .nl-body-text { font-size: 0.88rem; line-height: 1.8; color: var(--ink); margin-bottom: 1rem; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  .stat-box {
+    background: var(--teal-light);
+    border: 1px solid #c0dada;
+    border-radius: 3px;
+    padding: 0.85rem;
+    text-align: center;
+  }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--teal); font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 0.7rem; color: var(--mid); margin-top: 0.2rem; }
+
+  .framework-box {
+    background: var(--gold-bg);
+    border: 1px solid #e8d090;
+    border-radius: 3px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+  }
+  .framework-title { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .framework-item { display: flex; gap: 0.75rem; margin-bottom: 0.5rem; align-items: flex-start; }
+  .f-step { width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 0.65rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .f-text { font-size: 0.85rem; line-height: 1.5; }
+  .f-text strong { font-weight: 500; }
+
+  .nl-cta {
+    background: var(--ink);
+    border-radius: 3px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nl-cta-text { flex: 1; }
+  .nl-cta-text p { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .nl-cta-text strong { color: #fff; }
+  .nl-cta-btn {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+
+  .nl-footer {
+    background: var(--cream);
+    padding: 1.25rem 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nl-footer p { font-size: 0.75rem; color: var(--mid); }
+  .nl-footer strong { color: var(--ink); }
+
+  /* STRATEGY SECTION */
+  .strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .strat-card { background: var(--white); border: 1px solid var(--rule); padding: 1.25rem; border-radius: 3px; }
+  .strat-card h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--accent); }
+  .strat-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+  .strat-card .example { margin-top: 0.6rem; font-size: 0.78rem; background: var(--teal-light); padding: 0.4rem 0.6rem; border-radius: 2px; color: var(--teal); font-weight: 500; }
+
+  /* CADENCE TABLE */
+  .cadence-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .cadence-table th { background: var(--ink); color: rgba(255,255,255,0.75); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.75rem 1rem; text-align: left; }
+  .cadence-table td { padding: 0.75rem 1rem; font-size: 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .cadence-table tr:last-child td { border-bottom: none; }
+  .cadence-table tr:nth-child(even) td { background: var(--cream); }
+  .badge { display: inline-block; font-size: 0.65rem; font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 2px; }
+  .badge.must { background: var(--accent); color: #fff; }
+  .badge.opt { background: var(--teal-light); color: var(--teal); }
+
+  footer { background: var(--accent); color: rgba(255,255,255,0.5); text-align: center; padding: 1.5rem; font-size: 0.78rem; margin-top: 3rem; }
+  footer strong { color: var(--gold); }
+
+  @media(max-width:640px){
+    .masthead { grid-template-columns: 1fr; }
+    .masthead-right { display: none; }
+    .masthead-left, .intro-bar { padding: 2rem 1.5rem; }
+    .nl-header { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .stat-row { grid-template-columns: 1fr; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .nl-cta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-left">
+    <div class="brand-name">Incremental Index Solutions</div>
+    <h1>P-Win MAX<br>Newsletter Template</h1>
+    <p class="masthead-sub">Issue structure, content strategy & ready-to-publish framework</p>
+  </div>
+  <div class="masthead-right">
+    <span class="doc-badge">Document</span>
+    <div class="doc-num">02</div>
+    <div class="doc-title">Newsletter Template</div>
+  </div>
+</div>
+
+<div class="intro-bar">
+  <p><strong>P-Win MAX</strong> stands for <em>Probability of Win, Maximized</em> — a term rooted in government contracting & enterprise BD that signals you're speaking to serious, strategic decision-makers. Publish weekly on LinkedIn. Each issue should feel actionable, not academic.</p>
+</div>
+
+<div class="container">
+
+  <!-- LIVE PREVIEW -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Complete Issue Template — Paste & Customize</h2>
+      <span class="sec-note">~800–1,200 words per issue</span>
+    </div>
+
+    <div class="newsletter-frame">
+      <!-- NL HEADER -->
+      <div class="nl-header">
+        <div class="nl-logo-area">
+          <div class="nl-logo-tag">By Incremental Index Solutions</div>
+          <div class="nl-name">P-Win <span>MAX</span></div>
+        </div>
+        <div class="nl-meta">
+          <div class="nl-issue">Issue #[00] — [Category]</div>
+          <div class="nl-date">[Week of Month DD, YYYY]</div>
+        </div>
+      </div>
+
+      <!-- SUBJECT LINE -->
+      <div class="nl-subject">
+        <p>[Subject Line: Bold claim or provocative question] <span>← Replace this</span></p>
+      </div>
+
+      <div class="nl-body">
+
+        <!-- HOOK -->
+        <div class="nl-hook">
+          [Opening hook — a counterintuitive insight, surprising stat, or bold statement. 1–2 sentences. Make them stop scrolling.]
+        </div>
+
+        <div class="nl-intro">
+          [2–3 sentence setup. Acknowledge the pain or problem your reader faces. Make them feel seen. Transition into what this issue covers.]<br><br>
+          <em>Here's what's inside this week's P-Win MAX:</em><br>
+          → [Section 1 topic]<br>
+          → [Section 2 topic]<br>
+          → [Quick win / template / tool]
+        </div>
+
+        <div class="nl-divider"><hr><span>The main event</span><hr></div>
+
+        <!-- SECTION 1 -->
+        <div class="nl-section-title">🎯 [Main Framework or Strategy Title]</div>
+        <p class="nl-body-text">[2–3 paragraphs. Deliver genuine insight. Use a specific example, case, or scenario your reader will recognize. Avoid theory — show the application. This is your authority-building section.]</p>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num">[X]%</div>
+            <div class="stat-label">[Supporting statistic]</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">[X]x</div>
+            <div class="stat-label">[Result or benchmark]</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">[X]</div>
+            <div class="stat-label">[Key metric or fact]</div>
+          </div>
+        </div>
+
+        <div class="nl-divider"><hr><span>This week's framework</span><hr></div>
+
+        <!-- FRAMEWORK BOX -->
+        <div class="nl-section-title">⚙️ The P-Win Framework: [Name It]</div>
+        <div class="framework-box">
+          <div class="framework-title">Step-by-step</div>
+          <div class="framework-item"><div class="f-step">1</div><div class="f-text"><strong>[Step name]</strong> — [Brief explanation of what to do and why. One sentence.]</div></div>
+          <div class="framework-item"><div class="f-step">2</div><div class="f-text"><strong>[Step name]</strong> — [Brief explanation of what to do and why. One sentence.]</div></div>
+          <div class="framework-item"><div class="f-step">3</div><div class="f-text"><strong>[Step name]</strong> — [Brief explanation of what to do and why. One sentence.]</div></div>
+          <div class="framework-item"><div class="f-step">4</div><div class="f-text"><strong>[Step name]</strong> — [Brief explanation of what to do and why. One sentence.]</div></div>
+        </div>
+
+        <div class="nl-divider"><hr><span>Quick win</span><hr></div>
+
+        <!-- QUICK WIN -->
+        <div class="nl-section-title">⚡ This Week's Quick Win</div>
+        <p class="nl-body-text">[One specific, immediately actionable thing your reader can do today. A script, a question to ask, a metric to check, a tool to set up. The quicker and more concrete, the better. This is what drives shares.]</p>
+
+        <!-- CTA -->
+        <div class="nl-cta">
+          <div class="nl-cta-text">
+            <p><strong>Free Resource:</strong> [Lead magnet name] — grab the [template/tool/survey] that goes with this issue.</p>
+          </div>
+          <a class="nl-cta-btn" href="#">Download Free →</a>
+        </div>
+
+        <!-- CLOSING -->
+        <div class="nl-divider"><hr><span>Until next week</span><hr></div>
+        <p class="nl-body-text">[2–3 sentence close. Be human. Mention what's coming next issue to build anticipation. Optional: share a personal observation or brief behind-the-scenes note.]</p>
+        <p class="nl-body-text">— <strong>[Your Name]</strong><br>Founder, Incremental Index Solutions<br><em>P-Win MAX · Issue #[00]</em></p>
+
+      </div>
+
+      <div class="nl-footer">
+        <p><strong>P-Win MAX</strong> by Incremental Index Solutions · Published weekly on LinkedIn</p>
+        <p>Subscribe · Share · [yourwebsite.com]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT STRATEGY -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Content Pillars — Rotate These 4 Types</h2>
+      <span class="sec-note">One per week</span>
+    </div>
+    <div class="strategy-grid">
+      <div class="strat-card">
+        <h4>🏗️ Framework Issues</h4>
+        <p>Teach a repeatable process or model. Name it — "The 3-Stage Pipeline Filter", "The P-Win Scorecard". Named frameworks are highly shareable and build brand recall.</p>
+        <div class="example">Example: "The 5 Questions That Predict If a Deal Will Close"</div>
+      </div>
+      <div class="strat-card">
+        <h4>📊 Data & Insight Issues</h4>
+        <p>Lead with a surprising stat or benchmark. Provide context. Tie it to an action. Stats-led content gets high engagement on LinkedIn because readers save and share it.</p>
+        <div class="example">Example: "78% of BD failures happen before the first meeting"</div>
+      </div>
+      <div class="strat-card">
+        <h4>🔧 Tool & Template Issues</h4>
+        <p>Walk through a specific tool, template, or resource. Give it away free. These issues drive the most email captures and are your best lead magnet vehicles.</p>
+        <div class="example">Example: "The Exact Outreach Sequence That Books Meetings"</div>
+      </div>
+      <div class="strat-card">
+        <h4>📖 Story & Case Issues</h4>
+        <p>Use a (anonymized) client or personal story to illustrate a BD principle. Stories are the most memorable format and build emotional connection with your audience.</p>
+        <div class="example">Example: "How One Question Saved a Deal Worth $200K"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBJECT LINES -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Subject Line Formulas — High Open Rates</h2>
+    </div>
+    <table class="cadence-table">
+      <thead>
+        <tr><th>Formula</th><th>Example for P-Win MAX</th><th>Why It Works</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The [Number] Rule</td>
+          <td>The 48-Hour Rule for Follow-Ups</td>
+          <td>Numbers signal specificity and scannability</td>
+        </tr>
+        <tr>
+          <td>Why [Common Belief] Is Wrong</td>
+          <td>Why More Outreach Is Killing Your Pipeline</td>
+          <td>Challenges assumptions — forces a click to resolve tension</td>
+        </tr>
+        <tr>
+          <td>How to [Outcome] Without [Pain]</td>
+          <td>How to Build Pipeline Without Cold Calling</td>
+          <td>Direct value promise, removes objection upfront</td>
+        </tr>
+        <tr>
+          <td>The [Name] Framework</td>
+          <td>The P-Win Scorecard: Rate Every Deal in 5 Min</td>
+          <td>Branded framework signals unique IP and expertise</td>
+        </tr>
+        <tr>
+          <td>What [Result] Taught Me About [Topic]</td>
+          <td>What Losing a $500K Deal Taught Me About Qualification</td>
+          <td>Story hook — vulnerability builds trust</td>
+        </tr>
+        <tr>
+          <td>[Provocative Question]?</td>
+          <td>Is Your BD Process Actually Generating Deals?</td>
+          <td>Readers self-select — insecure ones must click</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PUBLISHING CADENCE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Publishing Cadence & Promotion</h2>
+    </div>
+    <table class="cadence-table">
+      <thead>
+        <tr><th>Day</th><th>Action</th><th>Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tuesday</strong></td>
+          <td>Publish P-Win MAX issue on LinkedIn Newsletter</td>
+          <td><span class="badge must">Must</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tuesday</strong></td>
+          <td>Post a pull-quote or key insight from the issue as a standalone LinkedIn post</td>
+          <td><span class="badge must">Must</span></td>
+        </tr>
+        <tr>
+          <td><strong>Wednesday</strong></td>
+          <td>Share the issue link in relevant LinkedIn groups or comment on relevant posts</td>
+          <td><span class="badge opt">Optional</span></td>
+        </tr>
+        <tr>
+          <td><strong>Thursday</strong></td>
+          <td>Cross-post issue to Beehiiv email list (same content, different channel)</td>
+          <td><span class="badge must">Must</span></td>
+        </tr>
+        <tr>
+          <td><strong>Friday</strong></td>
+          <td>Post a "what I'm thinking about" or question post to drive weekend engagement</td>
+          <td><span class="badge opt">Optional</span></td>
+        </tr>
+        <tr>
+          <td><strong>Monday</strong></td>
+          <td>Outline next issue. Engage with all comments from the week.</td>
+          <td><span class="badge must">Must</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Incremental Index Solutions</strong> &nbsp;·&nbsp; P-Win MAX Newsletter &nbsp;·&nbsp; Document 2 of 3: Newsletter Template
+</footer>
+</body>
+</html>

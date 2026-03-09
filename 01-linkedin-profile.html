@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Profile Blueprint — Incremental Index Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --teal: #1a6b6b;
+    --teal-light: #e6f4f4;
+    --gold: #d4a843;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --mid: #5a6a72;
+    --rule: #dde3e3;
+    --accent: #0d4a4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    background: var(--accent);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    min-height: 180px;
+    overflow: hidden;
+  }
+  .masthead-left {
+    padding: 2.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .masthead h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: #fff;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+  .masthead-sub {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+  .masthead-right {
+    background: var(--teal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 0.4rem;
+  }
+  .doc-badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .doc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.12);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .doc-title {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    font-weight: 300;
+  }
+
+  /* NAMES PANEL */
+  .names-panel {
+    background: var(--teal-light);
+    border-bottom: 2px solid var(--teal);
+    padding: 2rem 3rem;
+  }
+  .names-panel h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+  }
+  .name-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .name-block h3 {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+  .name-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    padding: 0.6rem 0.85rem;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .name-option.current {
+    border-color: var(--gold);
+    background: #fffbf2;
+  }
+  .name-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mid);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .name-option.current .name-dot { background: var(--gold); }
+  .name-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .name-text span {
+    font-size: 0.78rem;
+    color: var(--mid);
+    font-weight: 300;
+  }
+  .current-tag {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: #fff3d6;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    margin-left: auto;
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  /* MAIN */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  .section {
+    margin-top: 2.5rem;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: rise 0.45s ease forwards;
+  }
+  .section:nth-child(1){animation-delay:0.05s}
+  .section:nth-child(2){animation-delay:0.1s}
+  .section:nth-child(3){animation-delay:0.15s}
+  .section:nth-child(4){animation-delay:0.2s}
+  .section:nth-child(5){animation-delay:0.25s}
+  .section:nth-child(6){animation-delay:0.3s}
+  @keyframes rise { to { opacity:1; transform:translateY(0); } }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+  .sec-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--teal);
+    opacity: 0.45;
+    line-height: 1;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sec-note {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  .label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+  }
+  .label:first-child { margin-top: 0; }
+
+  .copybox {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 3px 3px 0;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .copybox p { font-size: 0.92rem; line-height: 1.75; color: var(--ink); }
+  .copybox .tag {
+    position: absolute;
+    top: 0.5rem; right: 0.75rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    opacity: 0.5;
+  }
+
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 0.85rem;
+  }
+  .tip {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 1.1rem;
+    border-radius: 3px;
+  }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .tip-title { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .tip-body { font-size: 0.8rem; color: var(--mid); line-height: 1.55; }
+
+  .keywords {
+    display: flex; flex-wrap: wrap; gap: 0.45rem;
+  }
+  .kw {
+    background: var(--teal-light);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    border: 1px solid #c0dada;
+  }
+  .kw.top { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    font-size: 0.88rem; line-height: 1.5;
+    padding: 0.5rem 0.75rem;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .cb {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--teal);
+    border-radius: 2px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  footer {
+    background: var(--accent);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    margin-top: 3rem;
+  }
+  footer strong { color: var(--gold); }
+
+  @media(max-width:640px){
+    .masthead { grid-template-columns: 1fr; }
+    .masthead-right { display: none; }
+    .name-grid { grid-template-columns: 1fr; }
+    .tip-grid { grid-template-columns: 1fr; }
+    .masthead-left { padding: 2rem 1.5rem; }
+    .names-panel { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-left">
+    <div class="brand-name">Incremental Index Solutions</div>
+    <h1>LinkedIn Profile<br>Blueprint</h1>
+    <p class="masthead-sub">Complete setup guide for your consulting presence</p>
+  </div>
+  <div class="masthead-right">
+    <span class="doc-badge">Document</span>
+    <div class="doc-num">01</div>
+    <div class="doc-title">LinkedIn Profile</div>
+  </div>
+</div>
+
+<!-- NAMES PANEL -->
+<div class="names-panel">
+  <h2>Brand & Newsletter Names — Your Options</h2>
+  <div class="name-grid">
+
+    <div class="name-block">
+      <h3>Business Name</h3>
+      <div class="name-option current">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>Incremental Index Solutions</strong>
+          <span>Conveys steady, measurable, data-informed growth</span>
+        </div>
+        <span class="current-tag">Selected</span>
+      </div>
+      <div class="name-option">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>Apex BD Partners</strong>
+          <span>Signals premium positioning & partnership orientation</span>
+        </div>
+      </div>
+      <div class="name-option">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>Meridian Growth Consulting</strong>
+          <span>Evokes direction, precision, and navigational clarity</span>
+        </div>
+      </div>
+      <div class="name-option">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>Vantage Pipeline Group</strong>
+          <span>Strong visual metaphor — advantaged position, forward motion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="name-block">
+      <h3>Newsletter Name</h3>
+      <div class="name-option current">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>P-Win MAX</strong>
+          <span>"P-Win" = probability of win; signals deal intelligence</span>
+        </div>
+        <span class="current-tag">Selected</span>
+      </div>
+      <div class="name-option">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>The BD Edge</strong>
+          <span>Clean, memorable, positions readers as ahead of the curve</span>
+        </div>
+      </div>
+      <div class="name-option">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>Pipeline Intelligence</strong>
+          <span>Authoritative; appeals to data-driven BD professionals</span>
+        </div>
+      </div>
+      <div class="name-option">
+        <div class="name-dot"></div>
+        <div class="name-text">
+          <strong>First Mover Dispatch</strong>
+          <span>Urgency + exclusivity; positions readers as strategic leaders</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Headline — The Most-Read Line on LinkedIn</h2>
+      <span class="sec-note">120 character limit</span>
+    </div>
+    <div class="label">Primary Version</div>
+    <div class="copybox">
+      <span class="tag">← Copy ready</span>
+      <p>I help [client type] maximize their probability of winning new business — BD systems, pipeline strategy & partnerships | Founder, Incremental Index Solutions</p>
+    </div>
+    <div class="label">Alternative Version</div>
+    <div class="copybox">
+      <span class="tag">← Copy ready</span>
+      <p>Business Development Consultant · Building repeatable BD engines for [industry] companies · Publisher of P-Win MAX Newsletter</p>
+    </div>
+    <div class="label">Personalization Note</div>
+    <p style="font-size:0.85rem;color:var(--mid);line-height:1.6;">Replace <em>[client type]</em> and <em>[industry]</em> with your specific niche — the more precise, the higher your search visibility and the more qualified your inbound interest.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">About Section — ~1,400 Characters</h2>
+      <span class="sec-note">Hook → Problem → Method → CTA</span>
+    </div>
+    <div class="copybox">
+      <span class="tag">← Copy ready</span>
+      <p>
+        Winning new business shouldn't feel like guesswork.<br><br>
+        I'm the founder of <strong>Incremental Index Solutions</strong>, a business development consulting practice focused on one thing: systematically improving your probability of winning — from first contact through closed deal.<br><br>
+        I work with [client type] companies to design and build BD functions that are structured, repeatable, and scalable — whether you need a full strategy overhaul, fractional BD leadership, or a set of tools your team can execute on independently.<br><br>
+        My focus areas:<br>
+        → Pipeline architecture & revenue forecasting<br>
+        → Strategic partnerships & channel development<br>
+        → BD process design & sales playbooks<br>
+        → Market entry strategy<br>
+        → Lead qualification systems<br><br>
+        Every week I publish <strong>P-Win MAX</strong>, a LinkedIn newsletter with practical frameworks, real-world BD strategies, and ready-to-use templates — built for founders and BD leaders who are serious about winning.<br><br>
+        📩 Subscribe to P-Win MAX below, or grab a free BD template at [your link].<br><br>
+        Let's connect.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Featured Section — Pin These Three Items</h2>
+    </div>
+    <div class="tip-grid">
+      <div class="tip">
+        <div class="tip-icon">📄</div>
+        <div class="tip-title">Free Lead Magnet</div>
+        <div class="tip-body">Pin your template or survey link with a compelling title: "Free BD Pipeline Template — Download Now". Drives email captures directly from your profile.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">📰</div>
+        <div class="tip-title">P-Win MAX Newsletter</div>
+        <div class="tip-body">Pin your LinkedIn Newsletter subscribe link. Visitors who land on your profile can subscribe instantly — this is your #1 audience-building asset.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🏆</div>
+        <div class="tip-title">Best-Performing Post</div>
+        <div class="tip-body">Pin your highest-engagement post. Engagement numbers act as social proof and signal to new visitors that your content is worth following.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Experience Entry — Current Role</h2>
+    </div>
+    <div class="copybox">
+      <span class="tag">← Copy ready</span>
+      <p>
+        <strong>Founder & Principal Consultant — Incremental Index Solutions</strong><br>
+        [Year] – Present<br><br>
+        I help [client type] companies build structured, scalable business development functions — from pipeline strategy through to partnership execution and playbook creation.<br><br>
+        Services: BD strategy · pipeline architecture · fractional BD leadership · partnership development · lead qualification systems · team training<br><br>
+        📬 Subscribe to <strong>P-Win MAX</strong>, my weekly LinkedIn newsletter on BD strategy and deal-winning frameworks.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Skills — For LinkedIn Search Visibility</h2>
+    </div>
+    <div class="label">Top 5 (LinkedIn highlights these — prioritize)</div>
+    <div class="keywords" style="margin-bottom:0.75rem;">
+      <span class="kw top">Business Development</span>
+      <span class="kw top">Strategic Partnerships</span>
+      <span class="kw top">Revenue Growth</span>
+      <span class="kw top">Lead Generation</span>
+      <span class="kw top">Go-to-Market Strategy</span>
+    </div>
+    <div class="label">Supporting Skills</div>
+    <div class="keywords">
+      <span class="kw">Pipeline Management</span>
+      <span class="kw">B2B Sales</span>
+      <span class="kw">Sales Strategy</span>
+      <span class="kw">Consulting</span>
+      <span class="kw">Market Expansion</span>
+      <span class="kw">Fractional BD</span>
+      <span class="kw">Deal Qualification</span>
+      <span class="kw">Proposal Strategy</span>
+      <span class="kw">CRM Strategy</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Launch Checklist</h2>
+    </div>
+    <ul class="checklist">
+      <li><span class="cb"></span>Professional headshot uploaded (not a logo — LinkedIn favors faces)</li>
+      <li><span class="cb"></span>Custom banner image created (1584×396px — use Canva free tier)</li>
+      <li><span class="cb"></span>Headline written and set — includes "Incremental Index Solutions"</li>
+      <li><span class="cb"></span>About section complete (~1,400 characters, includes P-Win MAX mention)</li>
+      <li><span class="cb"></span>Custom profile URL set: linkedin.com/in/yourname</li>
+      <li><span class="cb"></span>Featured: lead magnet + P-Win MAX newsletter link pinned</li>
+      <li><span class="cb"></span>Current experience entry written for Incremental Index Solutions</li>
+      <li><span class="cb"></span>Top 5 skills added</li>
+      <li><span class="cb"></span>Contact info: email + website link entered</li>
+      <li><span class="cb"></span>Creator Mode turned ON (required to unlock Newsletter feature)</li>
+      <li><span class="cb"></span>LinkedIn Newsletter created and titled "P-Win MAX"</li>
+      <li><span class="cb"></span>First P-Win MAX issue published</li>
+      <li><span class="cb"></span>30+ personalized connection requests sent on Day 1</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Incremental Index Solutions</strong> &nbsp;·&nbsp; P-Win MAX Newsletter &nbsp;·&nbsp; Document 1 of 3: LinkedIn Profile Blueprint
+</footer>
+</body>
+</html>

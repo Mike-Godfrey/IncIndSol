@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Publish Your Website — P-Win MAX / Incremental Index Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --teal: #1a6b6b;
+    --teal-light: #e6f4f4;
+    --gold: #d4a843;
+    --gold-bg: #fffbf0;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --mid: #5a6a72;
+    --rule: #dde3e3;
+    --accent: #0d4a4a;
+    --green: #1a6b3a;
+    --green-light: #e6f4ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--ink); }
+
+  /* MASTHEAD */
+  .masthead {
+    background: var(--accent);
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    min-height: 160px;
+    overflow: hidden;
+  }
+  .masthead-left { padding: 2.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .brand-name { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .masthead h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); color: #fff; line-height: 1.2; font-weight: 600; }
+  .masthead-sub { margin-top: 0.75rem; font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+  .masthead-right {
+    background: var(--teal);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 1.5rem; gap: 0.5rem;
+  }
+  .method-pills { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+  .method-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 3px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.85);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* NAV */
+  .toc-bar {
+    background: var(--ink);
+    padding: 0.75rem 3rem;
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+  }
+  .toc-bar a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .toc-bar a:hover { color: var(--gold); }
+
+  /* CONTAINER */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+  .section {
+    margin-top: 3rem;
+    opacity: 0; transform: translateY(16px);
+    animation: rise 0.45s ease forwards;
+  }
+  .section:nth-child(1){animation-delay:.05s}.section:nth-child(2){animation-delay:.1s}
+  .section:nth-child(3){animation-delay:.15s}.section:nth-child(4){animation-delay:.2s}
+  .section:nth-child(5){animation-delay:.25s}.section:nth-child(6){animation-delay:.3s}
+  .section:nth-child(7){animation-delay:.35s}
+  @keyframes rise { to { opacity:1; transform:translateY(0); } }
+
+  .section-head {
+    display: flex; align-items: baseline; gap: 1rem;
+    border-bottom: 2px solid var(--teal);
+    padding-bottom: 0.75rem; margin-bottom: 1.5rem;
+  }
+  .sec-eyebrow {
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.3rem;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--ink);
+  }
+  .sec-badge {
+    margin-left: auto; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--teal-light); color: var(--teal);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    white-space: nowrap; align-self: center;
+  }
+  .sec-badge.free { background: var(--green-light); color: var(--green); }
+  .sec-badge.paid { background: var(--gold-bg); color: #7a5500; }
+
+  /* INTRO BLURB */
+  .intro-blurb {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gold);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--mid);
+  }
+  .intro-blurb strong { color: var(--ink); }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+    margin-top: 0.15rem;
+  }
+  .step-line {
+    width: 2px;
+    flex: 1;
+    background: var(--rule);
+    margin: 4px 0;
+  }
+  .step:last-child .step-line { display: none; }
+  .step-body {
+    padding: 0 0 2rem 1rem;
+  }
+  .step-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .step-desc {
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: var(--mid);
+    margin-bottom: 0.6rem;
+  }
+  .step-desc strong { color: var(--ink); font-weight: 500; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    margin: 0.6rem 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: #a8d8d8;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .code-block .comment { color: rgba(255,255,255,0.3); }
+  .code-block .highlight { color: var(--gold); }
+
+  /* TIP BOX */
+  .tip-box {
+    display: flex; gap: 0.75rem;
+    background: var(--gold-bg);
+    border: 1px solid #e8d090;
+    border-radius: 3px;
+    padding: 0.85rem 1rem;
+    margin: 0.6rem 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .tip-box .tip-icon { flex-shrink: 0; font-size: 1rem; }
+
+  .note-box {
+    display: flex; gap: 0.75rem;
+    background: var(--teal-light);
+    border: 1px solid #b0d4d4;
+    border-radius: 3px;
+    padding: 0.85rem 1rem;
+    margin: 0.6rem 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--accent);
+  }
+  .note-box .note-icon { flex-shrink: 0; font-size: 1rem; }
+
+  .warn-box {
+    display: flex; gap: 0.75rem;
+    background: #fef3e2;
+    border: 1px solid #f0c040;
+    border-radius: 3px;
+    padding: 0.85rem 1rem;
+    margin: 0.6rem 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #5a3a00;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-bottom: 1rem; }
+  .compare-table th { background: var(--ink); color: rgba(255,255,255,0.75); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.75rem 1rem; text-align: left; }
+  .compare-table td { padding: 0.8rem 1rem; font-size: 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.5; color: var(--mid); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: var(--cream); }
+  .compare-table td:first-child { font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .badge-green { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 2px; background: var(--green-light); color: var(--green); }
+  .badge-gold { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 2px; background: var(--gold-bg); color: #7a5500; }
+  .badge-teal { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 2px; background: var(--teal-light); color: var(--teal); }
+
+  /* METHOD DIVIDER */
+  .method-divider {
+    margin: 1.5rem 0 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .method-divider hr { flex: 1; border: none; border-top: 1px solid var(--rule); }
+  .method-divider span {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--mid); white-space: nowrap;
+  }
+
+  /* SCREENSHOT PLACEHOLDER */
+  .screen-placeholder {
+    background: linear-gradient(135deg, #e8f0f0 0%, #f0f4f4 100%);
+    border: 1px dashed #b0c8c8;
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--teal);
+    font-size: 0.78rem;
+    margin: 0.6rem 0;
+  }
+  .screen-placeholder .screen-title { font-weight: 600; margin-bottom: 0.25rem; font-size: 0.85rem; }
+
+  /* DOMAIN SECTION */
+  .domain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; }
+  .domain-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1.1rem;
+  }
+  .domain-card h4 { font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+  .domain-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.55; }
+  .domain-card .price { font-size: 0.75rem; color: var(--teal); font-weight: 600; margin-top: 0.4rem; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    font-size: 0.87rem; line-height: 1.5;
+    padding: 0.5rem 0.75rem;
+    background: var(--white); border: 1px solid var(--rule); border-radius: 3px;
+  }
+  .cb { width: 16px; height: 16px; border: 1.5px solid var(--teal); border-radius: 2px; flex-shrink: 0; margin-top: 1px; }
+
+  footer { background: var(--accent); color: rgba(255,255,255,0.5); text-align: center; padding: 1.5rem; font-size: 0.78rem; margin-top: 3rem; }
+  footer strong { color: var(--gold); }
+
+  @media(max-width:640px){
+    .masthead { grid-template-columns: 1fr; }
+    .masthead-right { display: none; }
+    .masthead-left { padding: 2rem 1.5rem; }
+    .toc-bar { padding: 0.75rem 1.5rem; }
+    .container { padding: 0 1.25rem 4rem; }
+    .domain-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-left">
+    <div class="brand-name">Incremental Index Solutions · P-Win MAX</div>
+    <h1>How to Publish Your<br>Page as a Website</h1>
+    <p class="masthead-sub">HTML files · Notion pages · Custom domains · Step-by-step</p>
+  </div>
+  <div class="masthead-right">
+    <div class="method-pills">
+      <div class="method-pill"><div class="pill-dot"></div>Method A: HTML via GitHub Pages</div>
+      <div class="method-pill"><div class="pill-dot"></div>Method B: HTML via Carrd.co</div>
+      <div class="method-pill"><div class="pill-dot"></div>Method C: Notion via Super.so</div>
+      <div class="method-pill"><div class="pill-dot"></div>Method D: Notion via Potion.so</div>
+      <div class="method-pill"><div class="pill-dot"></div>Custom Domain Setup</div>
+    </div>
+  </div>
+</div>
+
+<div class="toc-bar">
+  <a href="#overview">Overview</a>
+  <a href="#github">HTML → GitHub Pages</a>
+  <a href="#carrd">HTML → Carrd</a>
+  <a href="#super">Notion → Super.so</a>
+  <a href="#potion">Notion → Potion.so</a>
+  <a href="#domain">Custom Domain</a>
+  <a href="#checklist">Go-Live Checklist</a>
+</div>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div class="section" id="overview">
+    <div class="sec-eyebrow">Start Here</div>
+    <div class="section-head">
+      <h2 class="sec-title">Which Method Is Right for You?</h2>
+    </div>
+    <div class="intro-blurb">
+      You have two types of content to publish: <strong>HTML files</strong> (the documents created in this series) and optionally a <strong>Notion page</strong> (if you prefer to write your site content in Notion). Each has two publishing paths. All four methods can connect to a custom domain like <strong>incrementalindexsolutions.com</strong>.
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Best For</th>
+          <th>Cost</th>
+          <th>Technical Level</th>
+          <th>Custom Domain</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A · GitHub Pages</td>
+          <td>Publishing HTML files exactly as built</td>
+          <td><span class="badge-green">Free forever</span></td>
+          <td>Low — browser only, no code needed</td>
+          <td>✓ Free</td>
+        </tr>
+        <tr>
+          <td>B · Carrd.co</td>
+          <td>Beautiful one-pager with a form/CTA</td>
+          <td><span class="badge-gold">$19/year</span></td>
+          <td>Very low — drag & drop</td>
+          <td>✓ Included</td>
+        </tr>
+        <tr>
+          <td>C · Super.so</td>
+          <td>Notion-based site with full styling</td>
+          <td><span class="badge-gold">$16/month</span></td>
+          <td>Low — Notion + settings panel</td>
+          <td>✓ Included</td>
+        </tr>
+        <tr>
+          <td>D · Potion.so</td>
+          <td>Notion-based site, cheaper than Super</td>
+          <td><span class="badge-gold">$4/month</span></td>
+          <td>Low — simple DNS setup</td>
+          <td>✓ Included</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <span><strong>Recommendation for Incremental Index Solutions:</strong> Use <strong>Method A (GitHub Pages)</strong> to host your three HTML documents for free — then use <strong>Method B (Carrd)</strong> as your main landing page with your email opt-in. Both connect to the same custom domain. Total cost: $19/year + ~$12/year for a domain.</span>
+    </div>
+  </div>
+
+  <!-- METHOD A: GITHUB PAGES -->
+  <div class="section" id="github">
+    <div class="sec-eyebrow">Method A — HTML Files</div>
+    <div class="section-head">
+      <h2 class="sec-title">Publish HTML via GitHub Pages</h2>
+      <span class="sec-badge free">Free Forever</span>
+    </div>
+
+    <div class="intro-blurb">
+      GitHub Pages turns any folder of HTML files into a live website instantly — no server, no hosting fees, no code required. You upload your files through a browser and GitHub handles everything else. Your site will be live at <strong>yourusername.github.io/yoursite</strong> (or a custom domain you connect).
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Create a free GitHub account</div>
+          <div class="step-desc">Go to <strong>github.com</strong> and click "Sign up." Enter your email, create a password, and choose a username — this will appear in your URL (e.g., <em>incrementalindex.github.io</em>). Verify your email address when prompted.</div>
+          <div class="note-box"><span class="note-icon">ℹ️</span> Choose your username carefully — it becomes part of your free URL. Something like <em>incrementalindex</em> or your own name works well.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Create a new Repository (this is your website folder)</div>
+          <div class="step-desc">Once logged in, click the <strong>"+"</strong> icon in the top-right corner → <strong>"New repository."</strong> Fill in the form:</div>
+          <div class="code-block">
+            Repository name: <span class="highlight">incrementalindex</span>   <span class="comment">← becomes part of your URL</span><br>
+            Description: <span class="highlight">Incremental Index Solutions website</span><br>
+            Visibility: <span class="highlight">Public</span>   <span class="comment">← required for free GitHub Pages</span><br>
+            ☑ Add a README file   <span class="comment">← check this box</span>
+          </div>
+          <div class="step-desc">Click <strong>"Create repository."</strong></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Upload your HTML files</div>
+          <div class="step-desc">Inside your new repository, click <strong>"Add file" → "Upload files."</strong> Drag and drop your HTML files onto the upload area:</div>
+          <div class="code-block">
+            01-linkedin-profile.html<br>
+            02-newsletter-template.html<br>
+            03-lead-magnet.html<br>
+            index.html   <span class="comment">← rename your main page to this — it becomes the homepage</span>
+          </div>
+          <div class="step-desc">Scroll down and click <strong>"Commit changes"</strong> (green button). Your files are now stored in GitHub.</div>
+          <div class="tip-box"><span class="tip-icon">💡</span><strong>Important:</strong> Rename your primary landing page file to <strong>index.html</strong> before uploading. GitHub Pages automatically serves this file when someone visits your URL root.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Enable GitHub Pages</div>
+          <div class="step-desc">In your repository, click the <strong>"Settings"</strong> tab (top menu). In the left sidebar, scroll down and click <strong>"Pages."</strong> Under "Build and deployment":</div>
+          <div class="code-block">
+            Source: <span class="highlight">Deploy from a branch</span><br>
+            Branch: <span class="highlight">main</span>   /   <span class="highlight">/ (root)</span><br>
+            <br>
+            → Click <span class="highlight">Save</span>
+          </div>
+          <div class="step-desc">GitHub will show a banner: <em>"Your site is being published."</em> Wait 1–2 minutes.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Visit your live website</div>
+          <div class="step-desc">Refresh the Pages settings screen. GitHub will display your live URL:</div>
+          <div class="code-block">
+            https://<span class="highlight">yourusername</span>.github.io/<span class="highlight">repositoryname</span>/
+          </div>
+          <div class="step-desc">Click it — your HTML page is now live on the internet. To visit individual pages, append the filename:</div>
+          <div class="code-block">
+            https://yourusername.github.io/incrementalindex/02-newsletter-template.html
+          </div>
+          <div class="tip-box"><span class="tip-icon">🔄</span>To update a page later, simply upload the new version of the HTML file with the same filename. GitHub overwrites it automatically.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Connect a custom domain (optional — see Domain section below)</div>
+          <div class="step-desc">Once GitHub Pages is live, you can point your own domain (e.g., <em>incrementalindexsolutions.com</em>) to it for free. See the <strong>Custom Domain</strong> section at the bottom of this guide.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- METHOD B: CARRD -->
+  <div class="section" id="carrd">
+    <div class="sec-eyebrow">Method B — HTML Files / One-Pager</div>
+    <div class="section-head">
+      <h2 class="sec-title">Publish via Carrd.co</h2>
+      <span class="sec-badge paid">$19 / year</span>
+    </div>
+
+    <div class="intro-blurb">
+      Carrd is the fastest way to get a polished, professional one-page website live — including an email opt-in form connected to Beehiiv or ConvertKit. It doesn't host HTML files directly, but it lets you embed HTML code blocks, making it easy to incorporate your styled content.
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Create a free account at carrd.co</div>
+          <div class="step-desc">Go to <strong>carrd.co</strong> → click "Build a site, free." Sign up with your email. The free plan lets you build and preview; you only pay $19/year when you're ready to publish with a custom domain.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Choose a template and customize</div>
+          <div class="step-desc">Browse the template gallery and pick a clean, minimal layout. Carrd uses a visual editor — click any element to edit it. Build your page with these sections in order:</div>
+          <div class="code-block">
+            1. <span class="highlight">Logo/Name</span> — "Incremental Index Solutions"<br>
+            2. <span class="highlight">Headline</span> — your value proposition<br>
+            3. <span class="highlight">Sub-headline</span> — who you help and how<br>
+            4. <span class="highlight">Lead magnet CTA</span> — "Get the free P-Win Pipeline Tracker"<br>
+            5. <span class="highlight">Email opt-in form</span> — connected to Beehiiv<br>
+            6. <span class="highlight">P-Win MAX newsletter mention</span> — with subscribe link<br>
+            7. <span class="highlight">Contact / LinkedIn link</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Add your HTML content as an Embed block</div>
+          <div class="step-desc">To include any of your styled HTML documents on the Carrd site, click <strong>"+" → "Embed"</strong> in the editor. Paste the full HTML of the section you want to display. This lets you use your exact styling inside Carrd's layout.</div>
+          <div class="warn-box"><span>⚠️</span>&nbsp; Carrd's embed works best for self-contained HTML sections. For full-page HTML documents, use GitHub Pages (Method A) and link to them from your Carrd site instead.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Connect your email form to Beehiiv</div>
+          <div class="step-desc">In Carrd, add a <strong>Form</strong> element. Set the form action to your Beehiiv subscribe URL. In Beehiiv, go to <strong>Settings → Subscribe Forms → Embed</strong> and copy the form action URL. Paste it into Carrd's form settings.</div>
+          <div class="tip-box"><span class="tip-icon">💡</span>Alternatively, add a <strong>Button</strong> in Carrd that links directly to your Beehiiv landing page — even simpler, zero configuration needed.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Publish your site</div>
+          <div class="step-desc">Click the <strong>"Publish"</strong> button in the top-right of the editor. If you're on the free plan, you'll be prompted to upgrade to Pro ($19/year) to publish with a custom domain. Once upgraded, your site goes live at the domain you choose.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- METHOD C: SUPER.SO -->
+  <div class="section" id="super">
+    <div class="sec-eyebrow">Method C — Notion Pages</div>
+    <div class="section-head">
+      <h2 class="sec-title">Publish Notion via Super.so</h2>
+      <span class="sec-badge paid">$16 / month</span>
+    </div>
+
+    <div class="intro-blurb">
+      Super.so takes any public Notion page and transforms it into a beautiful, fast-loading website with custom fonts, colors, navigation, and a real domain. If you prefer to write your site content in Notion (which many consultants do — it's easy to update), this is the premium path.
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Build your site content in Notion</div>
+          <div class="step-desc">Create a new page in Notion. Structure it as your homepage with subpages for each section (About, Services, Newsletter, Contact). Use Notion's native formatting — headings, toggles, columns, callout blocks, buttons.</div>
+          <div class="tip-box"><span class="tip-icon">💡</span>Think of your Notion workspace as your CMS (content management system). Super.so reads it and renders it as a website. Updating your site later means just editing Notion — no republishing required.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Make your Notion page public</div>
+          <div class="step-desc">Open your main Notion page. Click <strong>"Share"</strong> in the top-right corner. Toggle <strong>"Share to web"</strong> to ON. Copy the public Notion URL — it will look like:</div>
+          <div class="code-block">
+            https://www.notion.so/<span class="highlight">Your-Page-Name-abc123def456</span>
+          </div>
+          <div class="warn-box"><span>⚠️</span>&nbsp; "Share to web" makes the page publicly readable — don't include any private information on pages you publish this way.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Create a Super.so account and connect your Notion page</div>
+          <div class="step-desc">Go to <strong>super.so</strong> → click "Get Started." Sign up and connect your Notion account when prompted. Click <strong>"New Site"</strong> and paste your Notion page URL. Super.so will immediately show a preview of your site.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Customize appearance in Super's settings panel</div>
+          <div class="step-desc">In the Super dashboard, click your site → <strong>"Customize."</strong> You can configure:</div>
+          <div class="code-block">
+            Fonts:        <span class="highlight">Choose from Google Fonts library</span><br>
+            Colors:       <span class="highlight">Set brand colors (use your teal + gold palette)</span><br>
+            Navigation:   <span class="highlight">Add a nav bar with links to subpages</span><br>
+            Favicon:      <span class="highlight">Upload your logo/icon</span><br>
+            SEO:          <span class="highlight">Set page title, description, social image</span><br>
+            Custom CSS:   <span class="highlight">Optional — paste CSS for advanced styling</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Connect your custom domain</div>
+          <div class="step-desc">In Super's dashboard, go to <strong>"Domain."</strong> Enter your custom domain (e.g., <em>incrementalindexsolutions.com</em>). Super will show you two DNS records to add at your domain registrar. Follow the Custom Domain section below to complete this step.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Publish and test</div>
+          <div class="step-desc">Click <strong>"Publish"</strong> in Super's dashboard. Your Notion page is now a live website. Any time you edit the Notion page and refresh your site, the changes appear automatically — no re-publishing needed.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- METHOD D: POTION -->
+  <div class="section" id="potion">
+    <div class="sec-eyebrow">Method D — Notion Pages (Budget Option)</div>
+    <div class="section-head">
+      <h2 class="sec-title">Publish Notion via Potion.so</h2>
+      <span class="sec-badge paid">$4 / month</span>
+    </div>
+
+    <div class="intro-blurb">
+      Potion.so does the same job as Super.so — turns a Notion page into a website — at a fraction of the cost. It's slightly less polished in its customization UI, but the end result is a clean, fast website that works perfectly for a consulting one-pager.
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Build and share your Notion page (same as Method C, Steps 1–2)</div>
+          <div class="step-desc">Follow the same Notion page setup as Method C. Make it public and copy the URL. The Notion content setup is identical regardless of which tool you use to publish it.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Sign up at potion.so and create a new site</div>
+          <div class="step-desc">Go to <strong>potion.so</strong> and click "Get started free." Create an account. Click <strong>"New Site"</strong> → paste your Notion page URL → click <strong>"Create Site."</strong></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Configure your site settings</div>
+          <div class="step-desc">In Potion's dashboard, set your site name, favicon, Google Analytics ID (optional), and any custom CSS. Potion gives you a free subdomain immediately:</div>
+          <div class="code-block">
+            https://<span class="highlight">yoursite</span>.potion.so
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Connect your custom domain</div>
+          <div class="step-desc">In Potion's dashboard, go to <strong>Settings → Custom Domain.</strong> Enter your domain name. Potion will show you a <strong>CNAME record</strong> to add at your domain registrar. Follow the Custom Domain section below to complete this.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CUSTOM DOMAIN -->
+  <div class="section" id="domain">
+    <div class="sec-eyebrow">For All Methods</div>
+    <div class="section-head">
+      <h2 class="sec-title">Setting Up a Custom Domain</h2>
+      <span class="sec-badge paid">~$12 / year</span>
+    </div>
+
+    <div class="intro-blurb">
+      A custom domain (like <strong>incrementalindexsolutions.com</strong>) connects your professional identity to your website. You buy it once from a registrar and point it at whichever hosting method you chose above. This process is the same regardless of which method you used.
+    </div>
+
+    <div class="method-divider"><hr><span>Step 1 — Buy a domain</span><hr></div>
+
+    <div class="domain-grid">
+      <div class="domain-card">
+        <h4>Namecheap (Recommended)</h4>
+        <p>Clean interface, competitive pricing, free WhoisGuard privacy protection included. Search <em>namecheap.com</em> for your domain.</p>
+        <div class="price">~$9–14/year for .com</div>
+      </div>
+      <div class="domain-card">
+        <h4>Google Domains / Squarespace</h4>
+        <p>Google Domains was acquired by Squarespace. Still works fine — slightly more expensive but very simple DNS interface.</p>
+        <div class="price">~$12–20/year for .com</div>
+      </div>
+      <div class="domain-card">
+        <h4>Cloudflare Registrar</h4>
+        <p>Sells domains at wholesale cost — the cheapest option available. Requires a free Cloudflare account. Also gives you free DNS management and SSL.</p>
+        <div class="price">~$8–10/year for .com (at cost)</div>
+      </div>
+      <div class="domain-card">
+        <h4>Name Ideas for Your Brand</h4>
+        <p>incrementalindexsolutions.com · incrementalindex.com · iisolutions.co · pwinmax.com · bdwithiis.com</p>
+        <div class="price">Check availability at namecheap.com</div>
+      </div>
+    </div>
+
+    <div class="method-divider" style="margin-top:1.5rem;"><hr><span>Step 2 — Point your domain at your website</span><hr></div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">A</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Log into your domain registrar and open DNS settings</div>
+          <div class="step-desc">At Namecheap: log in → click "Domain List" → click "Manage" next to your domain → click the <strong>"Advanced DNS"</strong> tab. This is where you'll add the records your hosting service provides.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">B</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Add the DNS records your hosting service specifies</div>
+          <div class="step-desc">Each hosting method gives you slightly different records. Here are the most common:</div>
+
+          <div class="method-divider"><hr><span>For GitHub Pages</span><hr></div>
+          <div class="code-block">
+            <span class="comment">Add these 4 A records (point @ to GitHub's IPs):</span><br>
+            Type: A &nbsp;&nbsp; Host: @ &nbsp;&nbsp; Value: <span class="highlight">185.199.108.153</span> &nbsp;&nbsp; TTL: Auto<br>
+            Type: A &nbsp;&nbsp; Host: @ &nbsp;&nbsp; Value: <span class="highlight">185.199.109.153</span> &nbsp;&nbsp; TTL: Auto<br>
+            Type: A &nbsp;&nbsp; Host: @ &nbsp;&nbsp; Value: <span class="highlight">185.199.110.153</span> &nbsp;&nbsp; TTL: Auto<br>
+            Type: A &nbsp;&nbsp; Host: @ &nbsp;&nbsp; Value: <span class="highlight">185.199.111.153</span> &nbsp;&nbsp; TTL: Auto<br>
+            <br>
+            <span class="comment">Also add a CNAME for www:</span><br>
+            Type: CNAME &nbsp;&nbsp; Host: www &nbsp;&nbsp; Value: <span class="highlight">yourusername.github.io</span>
+          </div>
+          <div class="step-desc" style="margin-top:0.5rem;">Then in GitHub: Settings → Pages → enter your domain in the "Custom domain" field → click Save.</div>
+
+          <div class="method-divider"><hr><span>For Carrd, Super.so, or Potion.so</span><hr></div>
+          <div class="code-block">
+            <span class="comment">These services provide you a specific CNAME record. Example:</span><br>
+            Type: CNAME &nbsp;&nbsp; Host: @ &nbsp;&nbsp; Value: <span class="highlight">[provided by your service]</span> &nbsp;&nbsp; TTL: Auto<br>
+            Type: CNAME &nbsp;&nbsp; Host: www &nbsp;&nbsp; Value: <span class="highlight">[provided by your service]</span> &nbsp;&nbsp; TTL: Auto<br>
+            <br>
+            <span class="comment">Exact values are shown in your Carrd/Super/Potion dashboard under "Domain settings."</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">C</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Wait for DNS propagation (up to 48 hours, usually under 1 hour)</div>
+          <div class="step-desc">DNS changes don't take effect instantly — they spread across the internet gradually. You can check propagation status at <strong>dnschecker.org</strong> — enter your domain and watch for green checkmarks spreading globally.</div>
+          <div class="tip-box"><span class="tip-icon">⏱️</span>Most DNS changes propagate within 15–60 minutes with modern registrars like Namecheap or Cloudflare. The 48-hour window is the maximum, not the typical.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">D</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Enable HTTPS / SSL (free)</div>
+          <div class="step-desc">Once your domain resolves to your site, enable SSL (the padlock icon) so your URL shows <strong>https://</strong> instead of http://. This is free on all methods:</div>
+          <div class="code-block">
+            GitHub Pages: Settings → Pages → check "Enforce HTTPS" (appears after domain connects)<br>
+            Carrd: automatic — enabled by default once domain is connected<br>
+            Super.so: automatic — enabled by default<br>
+            Potion.so: automatic — enabled by default
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section" id="checklist">
+    <div class="sec-eyebrow">Final Step</div>
+    <div class="section-head">
+      <h2 class="sec-title">Go-Live Checklist</h2>
+    </div>
+    <ul class="checklist">
+      <li><span class="cb"></span>Hosting method chosen (GitHub Pages / Carrd / Super / Potion)</li>
+      <li><span class="cb"></span>HTML files uploaded OR Notion page made public</li>
+      <li><span class="cb"></span>Site visible at free subdomain (e.g., yourusername.github.io/...)</li>
+      <li><span class="cb"></span>Domain purchased at registrar (~$12/year)</li>
+      <li><span class="cb"></span>DNS records added at registrar (A records or CNAME)</li>
+      <li><span class="cb"></span>Custom domain entered in hosting dashboard and verified</li>
+      <li><span class="cb"></span>DNS propagation confirmed at dnschecker.org</li>
+      <li><span class="cb"></span>HTTPS / SSL enabled — URL shows https://</li>
+      <li><span class="cb"></span>Email opt-in form tested — submit a test entry and confirm it appears in Beehiiv</li>
+      <li><span class="cb"></span>Lead magnet download link working from your form's thank-you redirect</li>
+      <li><span class="cb"></span>LinkedIn Profile Featured section updated with your new domain URL</li>
+      <li><span class="cb"></span>P-Win MAX newsletter footer updated with your live website link</li>
+      <li><span class="cb"></span>Site tested on mobile — open on your phone and confirm readability</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Incremental Index Solutions</strong> &nbsp;·&nbsp; P-Win MAX Newsletter &nbsp;·&nbsp; Website Publishing Guide
+</footer>
+</body>
+</html>
