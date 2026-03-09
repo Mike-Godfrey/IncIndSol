@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incremental Index Solutions — P-Win MAX</title>
+<meta name="description" content="Incremental Index Solutions helps BD leaders build repeatable pipeline systems that win. Subscribe to P-Win MAX — the weekly newsletter on business development strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   RESET & TOKENS
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink:      #0a1118;
+  --ink2:     #1c2b35;
+  --teal:     #0f6b65;
+  --teal2:    #0a4a46;
+  --teal-lt:  #e0f0ef;
+  --gold:     #c8973a;
+  --gold-lt:  #f5e9d0;
+  --cream:    #f7f4ef;
+  --white:    #ffffff;
+  --mid:      #5c6e78;
+  --rule:     #d8e0e0;
+  --ff-disp:  'Bebas Neue', sans-serif;
+  --ff-serif: 'Cormorant Garamond', serif;
+  --ff-body:  'Outfit', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   NOISE TEXTURE OVERLAY
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 0 3rem;
+  height: 64px;
+  background: rgba(10,17,24,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  text-decoration: none;
+}
+.nav-brand-top {
+  font-family: var(--ff-disp);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+.nav-brand-sub {
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-left: auto;
+}
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  margin-left: 1.5rem;
+  background: var(--gold);
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.1rem;
+  border-radius: 2px;
+  letter-spacing: 0.06em !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: #e0aa44 !important; color: var(--ink) !important; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  align-items: center;
+  padding: 120px 3rem 80px;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+/* Geometric background */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+.hero-bg-circle:nth-child(1) {
+  width: 700px; height: 700px;
+  background: var(--teal);
+  top: -200px; right: -100px;
+  animation: pulse 8s ease-in-out infinite;
+}
+.hero-bg-circle:nth-child(2) {
+  width: 400px; height: 400px;
+  background: var(--gold);
+  bottom: -100px; left: 200px;
+  animation: pulse 10s ease-in-out infinite reverse;
+}
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.06; }
+  50% { transform: scale(1.08); opacity: 0.09; }
+}
+
+/* Diagonal gold accent */
+.hero-accent {
+  position: absolute;
+  top: 0; right: 440px;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 1;
+  padding-right: 4rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.1s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-headline {
+  font-family: var(--ff-disp);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.2s forwards;
+}
+.hero-headline em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-family: var(--ff-serif);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.35s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.5s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.75rem;
+  border-radius: 2px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: #e0aa44; transform: translateY(-1px); }
+.btn-primary .arrow { transition: transform 0.2s; }
+.btn-primary:hover .arrow { transform: translateX(3px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1.25rem;
+  border-radius: 2px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+.hero-stat-row {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.65s forwards;
+}
+.hero-stat {}
+.hero-stat-num {
+  font-family: var(--ff-disp);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  line-height: 1;
+}
+.hero-stat-num span { color: var(--gold); }
+.hero-stat-label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 0.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* HERO RIGHT — Newsletter card */
+.hero-right {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeLeft 0.7s ease 0.4s forwards;
+}
+
+.nl-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+.nl-card-header {
+  background: var(--teal2);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nl-card-title {
+  font-family: var(--ff-disp);
+  font-size: 1.8rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  line-height: 1;
+}
+.nl-card-title span { color: var(--gold); }
+.nl-card-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(200,151,58,0.15);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid rgba(200,151,58,0.3);
+}
+.nl-card-body { padding: 1.5rem; }
+.nl-card-issue {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 0.75rem;
+}
+.nl-card-headline {
+  font-family: var(--ff-serif);
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.4;
+  margin-bottom: 0.85rem;
+  font-style: italic;
+}
+.nl-card-desc {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+.nl-card-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin-bottom: 1.25rem;
+}
+.nl-card-form-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 0.6rem;
+}
+.nl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.nl-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  color: var(--white);
+  font-family: var(--ff-body);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.nl-input::placeholder { color: rgba(255,255,255,0.3); }
+.nl-input:focus { border-color: var(--gold); }
+.nl-submit {
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  transition: background 0.2s;
+}
+.nl-submit:hover { background: #e0aa44; }
+.nl-disclaimer {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.25);
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+.nl-archive-link {
+  display: block;
+  text-align: center;
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nl-archive-link:hover { color: var(--gold); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   TICKER STRIP
+   ============================================================ */
+.ticker {
+  background: var(--gold);
+  padding: 0.6rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.ticker-inner {
+  display: flex;
+  gap: 0;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-family: var(--ff-disp);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  padding: 0 2rem;
+  flex-shrink: 0;
+}
+.ticker-dot {
+  color: var(--teal2);
+  padding: 0 0.5rem;
+}
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+section { position: relative; z-index: 1; }
+
+.section-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--teal);
+}
+
+.section-title {
+  font-family: var(--ff-disp);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+.section-title em { font-style: normal; color: var(--teal); }
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+#about {
+  padding: 6rem 3rem;
+  background: var(--cream);
+}
+.about-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-left {}
+.about-body {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--mid);
+}
+.about-body p + p { margin-top: 1rem; }
+.about-body strong { color: var(--ink); font-weight: 500; }
+.about-body em { font-family: var(--ff-serif); font-size: 1.1em; font-style: italic; color: var(--teal); }
+
+.about-signature {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.sig-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal2), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-disp);
+  font-size: 1.4rem;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.sig-text {}
+.sig-name { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+.sig-title { font-size: 0.78rem; color: var(--mid); margin-top: 0.15rem; }
+
+.about-right {}
+
+.value-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 0.5rem;
+}
+.value-item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  transition: border-color 0.2s, transform 0.15s;
+  cursor: default;
+}
+.value-item:hover {
+  border-color: var(--teal);
+  transform: translateX(4px);
+}
+.value-num {
+  font-family: var(--ff-disp);
+  font-size: 1.5rem;
+  color: var(--gold);
+  opacity: 0.5;
+  line-height: 1;
+  padding-top: 2px;
+}
+.value-content {}
+.value-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.value-desc {
+  font-size: 0.82rem;
+  color: var(--mid);
+  line-height: 1.55;
+}
+
+/* ============================================================
+   SERVICES SECTION
+   ============================================================ */
+#services {
+  padding: 6rem 3rem;
+  background: var(--ink);
+  overflow: hidden;
+}
+.services-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.services-inner .section-title { color: var(--white); }
+.services-inner .section-label { color: var(--gold); }
+.services-inner .section-label::before { background: var(--gold); }
+.services-intro {
+  font-family: var(--ff-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.45);
+  max-width: 540px;
+  line-height: 1.6;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.service-card {
+  background: var(--ink2);
+  padding: 2rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.service-card:hover { background: #1e3040; }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.service-num {
+  position: absolute;
+  top: 1.5rem; right: 1.75rem;
+  font-family: var(--ff-disp);
+  font-size: 3.5rem;
+  color: rgba(255,255,255,0.04);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.service-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+.service-desc {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.65;
+}
+.service-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgba(15,107,101,0.4);
+  border-radius: 2px;
+  background: rgba(15,107,101,0.1);
+}
+
+/* ============================================================
+   NEWSLETTER SECTION
+   ============================================================ */
+#newsletter {
+  padding: 6rem 3rem;
+  background: var(--cream);
+}
+.newsletter-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.newsletter-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+.nl-left {}
+.nl-desc {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+/* Archive cards */
+.archive-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 0.75rem;
+}
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.archive-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.archive-item:hover {
+  border-color: var(--teal);
+  transform: translateX(4px);
+}
+.archive-issue {
+  font-family: var(--ff-disp);
+  font-size: 1.4rem;
+  color: var(--gold);
+  opacity: 0.6;
+  line-height: 1;
+}
+.archive-content {}
+.archive-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+.archive-meta {
+  font-size: 0.73rem;
+  color: var(--mid);
+}
+.archive-arrow {
+  color: var(--teal);
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.archive-item:hover .archive-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+.archive-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--teal);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: gap 0.2s;
+}
+.archive-all:hover { gap: 0.6rem; }
+
+/* Subscribe panel */
+.nl-right {}
+.subscribe-panel {
+  background: var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+  position: sticky;
+  top: 84px;
+}
+.sp-header {
+  background: var(--teal2);
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+}
+.sp-logo {
+  font-family: var(--ff-disp);
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  line-height: 1;
+}
+.sp-logo span { color: var(--gold); }
+.sp-tagline {
+  font-family: var(--ff-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.35rem;
+}
+.sp-body { padding: 1.5rem; }
+.sp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.sp-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+.sp-tick {
+  color: var(--gold);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.sp-form { display: flex; flex-direction: column; gap: 0.6rem; }
+.sp-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  color: var(--white);
+  font-family: var(--ff-body);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.sp-input::placeholder { color: rgba(255,255,255,0.25); }
+.sp-input:focus { border-color: var(--gold); }
+.sp-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  transition: background 0.2s;
+}
+.sp-btn:hover { background: #e0aa44; }
+.sp-or {
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.2);
+  margin: 0.25rem 0;
+  position: relative;
+}
+.sp-magnet-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.8rem;
+  font-weight: 400;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  transition: all 0.2s;
+  text-align: center;
+}
+.sp-magnet-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.sp-fine {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   LEAD MAGNET MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,17,24,0.85);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 640px;
+  width: 100%;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-overlay.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  background: var(--teal2);
+  padding: 2rem 2rem 1.5rem;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.2); color: #fff; }
+.modal-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+.modal-title {
+  font-family: var(--ff-disp);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.modal-sub {
+  font-family: var(--ff-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.modal-body { padding: 2rem; }
+
+.modal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+}
+.tab-btn {
+  padding: 0.7rem;
+  background: var(--cream);
+  border: none;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mid);
+  transition: all 0.2s;
+  text-align: center;
+}
+.tab-btn.active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Tab A — Pipeline Tracker */
+.tracker-preview {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+}
+.tracker-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  min-width: 440px;
+}
+.tracker-table th {
+  background: var(--ink);
+  color: rgba(255,255,255,0.6);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tracker-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--mid);
+}
+.tracker-table tr:last-child td { border-bottom: none; }
+.tracker-table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+.pwin { display: inline-block; font-size: 0.65rem; font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 10px; }
+.pwin-h { background: #e0f4ea; color: #1a6b3a; }
+.pwin-m { background: var(--gold-lt); color: #7a5500; }
+.pwin-l { background: #fde8e8; color: #8a1a1a; }
+.ph { display: inline-block; background: var(--rule); border-radius: 2px; height: 10px; }
+
+.modal-form { display: flex; flex-direction: column; gap: 0.65rem; }
+.mf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+.mf-field { display: flex; flex-direction: column; gap: 0.25rem; }
+.mf-label { font-size: 0.7rem; font-weight: 500; color: var(--mid); letter-spacing: 0.05em; }
+.mf-input {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  font-family: var(--ff-body);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.mf-input:focus { border-color: var(--teal); }
+.mf-submit {
+  padding: 0.85rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  transition: background 0.2s;
+}
+.mf-submit:hover { background: #e0aa44; }
+
+/* Tab B — Diagnostic Survey */
+.survey-q { margin-bottom: 1.25rem; }
+.sq-num {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.25rem;
+}
+.sq-qualify {
+  font-size: 0.7rem;
+  color: var(--teal);
+  font-style: italic;
+  margin-bottom: 0.35rem;
+}
+.sq-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+.sq-options { display: flex; flex-direction: column; gap: 0.35rem; }
+.sq-opt {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-size: 0.83rem;
+  color: var(--mid);
+  cursor: pointer;
+  background: var(--cream);
+  transition: all 0.15s;
+}
+.sq-opt:hover { border-color: var(--teal); color: var(--ink); background: var(--teal-lt); }
+.sq-opt.hot { border-color: #b0d4d0; background: var(--teal-lt); }
+.sq-opt.hot .sq-radio { border-color: var(--teal); }
+.sq-opt.hot .sq-opt-text { color: var(--teal2); font-weight: 500; }
+.sq-radio {
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.hot-flag {
+  margin-left: auto;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: #fff;
+  border: 1px solid var(--teal);
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--ink);
+  padding: 3rem 3rem 2rem;
+  color: rgba(255,255,255,0.4);
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 1.5rem;
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--ff-disp);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  line-height: 1;
+  text-decoration: none;
+}
+.footer-tagline {
+  font-family: var(--ff-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.3);
+  margin-top: 0.4rem;
+  line-height: 1.5;
+}
+.footer-nl-name {
+  margin-top: 1rem;
+  font-family: var(--ff-disp);
+  font-size: 1rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+.footer-col h4 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 1rem;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+}
+.footer-bottom a { color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 100px 1.5rem 3rem; }
+  .hero-right { margin-top: 2.5rem; }
+  .hero-stat-row { gap: 1.5rem; }
+  nav { padding: 0 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  #about, #services, #newsletter, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .newsletter-layout { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .mf-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hero-headline { font-size: 3rem; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     MODAL — Lead Magnet
+     ============================================================ -->
+<div class="modal-overlay" id="leadModal" role="dialog" aria-modal="true" aria-label="Free Resources">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <span class="modal-tag">Free from Incremental Index Solutions</span>
+      <div class="modal-title">Your Free BD Resources</div>
+      <div class="modal-sub">Choose your download — or take the diagnostic</div>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" onclick="switchTab('tracker', this)">📊 Pipeline Tracker</button>
+        <button class="tab-btn" onclick="switchTab('survey', this)">🎯 BD Diagnostic</button>
+      </div>
+
+      <!-- TAB A: TRACKER -->
+      <div class="tab-content active" id="tab-tracker">
+        <p style="font-size:0.85rem;color:var(--mid);line-height:1.65;margin-bottom:1rem;">Get the <strong style="color:var(--ink);">P-Win Pipeline Tracker</strong> — a ready-to-use Google Sheet with built-in deal scoring. Know which opportunities deserve your attention at a glance.</p>
+        <div class="tracker-preview">
+          <table class="tracker-table">
+            <thead>
+              <tr><th>Opportunity</th><th>Stage</th><th>Value</th><th>P-Win</th><th>Next Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ph" style="width:90px"></span></td><td>Proposal</td><td><span class="ph" style="width:50px"></span></td><td><span class="pwin pwin-h">High</span></td><td><span class="ph" style="width:80px"></span></td></tr>
+              <tr><td><span class="ph" style="width:75px"></span></td><td>Qualified</td><td><span class="ph" style="width:50px"></span></td><td><span class="pwin pwin-m">Medium</span></td><td><span class="ph" style="width:95px"></span></td></tr>
+              <tr><td><span class="ph" style="width:85px"></span></td><td>Discovery</td><td><span class="ph" style="width:50px"></span></td><td><span class="pwin pwin-l">Low</span></td><td><span class="ph" style="width:70px"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="modal-form">
+          <div class="mf-row">
+            <div class="mf-field">
+              <label class="mf-label">First Name</label>
+              <input class="mf-input" type="text" placeholder="Your name">
+            </div>
+            <div class="mf-field">
+              <label class="mf-label">Work Email</label>
+              <input class="mf-input" type="email" placeholder="you@company.com">
+            </div>
+          </div>
+          <div class="mf-field">
+            <label class="mf-label">Company <span style="font-weight:300;color:#aaa;">(optional)</span></label>
+            <input class="mf-input" type="text" placeholder="Your company">
+          </div>
+          <button class="mf-submit" onclick="handleDownload()">Send Me the Tracker →</button>
+          <p style="font-size:0.7rem;color:var(--mid);text-align:center;line-height:1.5;">You'll also receive P-Win MAX, the weekly BD newsletter. Unsubscribe anytime.</p>
+        </div>
+      </div>
+
+      <!-- TAB B: SURVEY -->
+      <div class="tab-content" id="tab-survey">
+        <p style="font-size:0.85rem;color:var(--mid);line-height:1.65;margin-bottom:1.5rem;">Answer 4 quick questions and get a personalized read on where your BD is leaking — plus a free consultation if you qualify.</p>
+
+        <div class="survey-q">
+          <div class="sq-num">Question 1 · Your Role</div>
+          <div class="sq-text">Which best describes you?</div>
+          <div class="sq-options">
+            <div class="sq-opt hot"><div class="sq-radio"></div><span class="sq-opt-text">Founder / CEO / Owner</span><span class="hot-flag">Hot lead</span></div>
+            <div class="sq-opt hot"><div class="sq-radio"></div><span class="sq-opt-text">VP or Director of BD / Sales</span><span class="hot-flag">Hot lead</span></div>
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">BD Manager / Account Executive</span></div>
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">Other</span></div>
+          </div>
+        </div>
+
+        <div class="survey-q">
+          <div class="sq-num">Question 2 · The Problem</div>
+          <div class="sq-text">Where does your pipeline most often break down?</div>
+          <div class="sq-options">
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">Not enough leads entering the pipeline</span></div>
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">Deals stall after initial contact</span></div>
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">No defined BD process at all</span></div>
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">We win deals but can't scale the approach</span></div>
+          </div>
+        </div>
+
+        <div class="survey-q">
+          <div class="sq-num">Question 3 · Budget · Qualifying</div>
+          <div class="sq-qualify">⚑ This helps us recommend the right engagement type</div>
+          <div class="sq-text">What would you invest to fix your BD this year?</div>
+          <div class="sq-options">
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">Not currently budgeted</span></div>
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">Under $10,000</span></div>
+            <div class="sq-opt hot"><div class="sq-radio"></div><span class="sq-opt-text">$10,000 – $50,000</span><span class="hot-flag">Qualified</span></div>
+            <div class="sq-opt hot"><div class="sq-radio"></div><span class="sq-opt-text">$50,000+</span><span class="hot-flag">Hot lead</span></div>
+          </div>
+        </div>
+
+        <div class="survey-q">
+          <div class="sq-num">Question 4 · Timeline · Qualifying</div>
+          <div class="sq-text">How urgently do you need to address this?</div>
+          <div class="sq-options">
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">Just researching for now</span></div>
+            <div class="sq-opt"><div class="sq-radio"></div><span class="sq-opt-text">In the next 6–12 months</span></div>
+            <div class="sq-opt hot"><div class="sq-radio"></div><span class="sq-opt-text">Within 1–3 months</span><span class="hot-flag">Qualified</span></div>
+            <div class="sq-opt hot"><div class="sq-radio"></div><span class="sq-opt-text">Now — we need help immediately</span><span class="hot-flag">Hot lead</span></div>
+          </div>
+        </div>
+
+        <div class="modal-form">
+          <div class="mf-row">
+            <div class="mf-field">
+              <label class="mf-label">Name</label>
+              <input class="mf-input" type="text" placeholder="Your name">
+            </div>
+            <div class="mf-field">
+              <label class="mf-label">Email</label>
+              <input class="mf-input" type="email" placeholder="you@company.com">
+            </div>
+          </div>
+          <button class="mf-submit" onclick="handleSurvey()">Get My BD Diagnostic →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="nav-brand-top">Incremental Index Solutions</span>
+    <span class="nav-brand-sub">Business Development Consulting</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#newsletter">P-Win MAX</a>
+    <a href="#newsletter" class="nav-cta" onclick="openModal(); return false;">Free Resources</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-grid"></div>
+  </div>
+  <div class="hero-accent"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Incremental Index Solutions</div>
+    <h1 class="hero-headline">
+      MAXIMIZE<br>YOUR<br><em>P-WIN.</em>
+    </h1>
+    <p class="hero-sub">
+      Business development consulting for leaders who are done guessing — and ready to build a pipeline that wins predictably.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">
+        Free BD Resources <span class="arrow">→</span>
+      </button>
+      <a href="#newsletter" class="btn-ghost">
+        Read P-Win MAX ↓
+      </a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">P<span>-</span>WIN</div>
+        <div class="hero-stat-label">Probability of Win</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">MAX</div>
+        <div class="hero-stat-label">Maximized</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">BD<span>+</span></div>
+        <div class="hero-stat-label">Weekly Newsletter</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero subscribe card -->
+  <div class="hero-right">
+    <div class="nl-card">
+      <div class="nl-card-header">
+        <div>
+          <div class="nl-card-title">P-WIN <span>MAX</span></div>
+          <div style="font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;font-family:var(--ff-body);font-weight:300;">By Incremental Index Solutions</div>
+        </div>
+        <span class="nl-card-tag">Weekly</span>
+      </div>
+      <div class="nl-card-body">
+        <div class="nl-card-issue">Latest Issue</div>
+        <div class="nl-card-headline">"The 5 Questions That Predict Whether a Deal Will Close"</div>
+        <div class="nl-card-desc">This week's framework for qualifying opportunities before you invest another hour — plus a scoring template you can use in your next pipeline review.</div>
+        <div class="nl-card-divider"></div>
+        <div class="nl-card-form-label">Subscribe — it's free</div>
+        <div class="nl-form">
+          <input class="nl-input" type="text" placeholder="First name">
+          <input class="nl-input" type="email" placeholder="Work email">
+          <button class="nl-submit" onclick="handleHeroSubscribe()">Subscribe to P-Win MAX →</button>
+          <p class="nl-disclaimer">Weekly BD strategy. No spam. Unsubscribe anytime.</p>
+        </div>
+        <a href="#newsletter" class="nl-archive-link">View issue archive ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TICKER
+     ============================================================ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">P-WIN MAX</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">BUSINESS DEVELOPMENT CONSULTING</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">INCREMENTAL INDEX SOLUTIONS</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">PIPELINE STRATEGY</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">MAXIMIZE YOUR PROBABILITY OF WIN</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">STRATEGIC PARTNERSHIPS</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">REVENUE GROWTH</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">BD SYSTEMS THAT WIN</span><span class="ticker-dot">◆</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item">P-WIN MAX</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">BUSINESS DEVELOPMENT CONSULTING</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">INCREMENTAL INDEX SOLUTIONS</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">PIPELINE STRATEGY</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">MAXIMIZE YOUR PROBABILITY OF WIN</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">STRATEGIC PARTNERSHIPS</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">REVENUE GROWTH</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">BD SYSTEMS THAT WIN</span><span class="ticker-dot">◆</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-label">About</div>
+      <h2 class="section-title">BD SHOULDN'T<br>FEEL LIKE <em>GUESSWORK.</em></h2>
+      <div class="about-body">
+        <p>Most companies leave revenue on the table — not from lack of effort, but from lack of a system. They outreach without qualification, pitch without positioning, and follow up without strategy. The result is a pipeline that looks full but converts poorly.</p>
+        <p><strong>Incremental Index Solutions</strong> exists to fix that. We work with <em>growth-focused companies</em> to design and build BD functions that are structured, repeatable, and measurable — turning business development from an art form into a reliable engine.</p>
+        <p>Every engagement is built around one core metric: <strong>your probability of winning.</strong> We improve it systematically, at every stage.</p>
+      </div>
+      <div class="about-signature">
+        <div class="sig-avatar">IIS</div>
+        <div class="sig-text">
+          <div class="sig-name">Incremental Index Solutions</div>
+          <div class="sig-title">Business Development Consulting · Publisher of P-Win MAX</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="section-label">What We Focus On</div>
+      <ul class="value-list">
+        <li class="value-item">
+          <span class="value-num">01</span>
+          <div class="value-content">
+            <div class="value-title">Pipeline Architecture</div>
+            <div class="value-desc">Design the stages, scoring criteria, and workflow so every deal moves forward deliberately — not by accident.</div>
+          </div>
+        </li>
+        <li class="value-item">
+          <span class="value-num">02</span>
+          <div class="value-content">
+            <div class="value-title">Strategic Partnerships</div>
+            <div class="value-desc">Identify, approach, and structure partnerships that multiply revenue without multiplying headcount.</div>
+          </div>
+        </li>
+        <li class="value-item">
+          <span class="value-num">03</span>
+          <div class="value-content">
+            <div class="value-title">BD Playbooks & Process</div>
+            <div class="value-desc">Document what works, eliminate what doesn't, and give your team a repeatable system they can execute independently.</div>
+          </div>
+        </li>
+        <li class="value-item">
+          <span class="value-num">04</span>
+          <div class="value-content">
+            <div class="value-title">Market Entry Strategy</div>
+            <div class="value-desc">Move into new segments or geographies with a structured approach — not a spray-and-pray campaign.</div>
+          </div>
+        </li>
+        <li class="value-item">
+          <span class="value-num">05</span>
+          <div class="value-content">
+            <div class="value-title">Lead Qualification Systems</div>
+            <div class="value-desc">Stop chasing deals you can't win. Build scoring frameworks that focus your best effort on your best opportunities.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services">
+  <div class="services-inner">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">HOW WE <em>WORK</em> TOGETHER</h2>
+    <p class="services-intro">Three engagement models — designed for where you actually are, not where you wish you were.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <div class="service-num">01</div>
+        <div class="service-title">BD Strategy & Diagnostic</div>
+        <div class="service-desc">A focused engagement to assess your current BD approach, identify the highest-impact gaps, and deliver a prioritized roadmap with clear recommendations.</div>
+        <span class="service-tag">Project-based</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <div class="service-num">02</div>
+        <div class="service-title">Fractional BD Leadership</div>
+        <div class="service-desc">Embedded BD expertise on a part-time basis — strategy execution, partnership development, and pipeline management without the full-time overhead.</div>
+        <span class="service-tag">Retainer</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <div class="service-num">03</div>
+        <div class="service-title">Playbook & Systems Build</div>
+        <div class="service-desc">We design and document your entire BD operating system — qualification criteria, outreach frameworks, follow-up sequences, and CRM architecture — so your team can execute independently.</div>
+        <span class="service-tag">Project-based</span>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;text-align:center;">
+      <button class="btn-primary" onclick="openModal()" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);font-weight:400;letter-spacing:0.04em;text-transform:none;font-size:0.85rem;">
+        Not sure which is right? Take the free BD Diagnostic →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWSLETTER
+     ============================================================ -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-label">Newsletter</div>
+    <h2 class="section-title">P-WIN <em>MAX</em></h2>
+
+    <div class="newsletter-layout">
+      <div class="nl-left">
+        <p class="nl-desc">Every week, <strong>P-Win MAX</strong> delivers one practical BD framework, one actionable strategy, and one tool or template you can use immediately. No theory, no fluff — just what works for founders and BD leaders who are serious about winning more business.</p>
+
+        <div class="archive-label">Recent Issues</div>
+        <div class="archive-list">
+          <a href="#" class="archive-item">
+            <div class="archive-issue">#05</div>
+            <div class="archive-content">
+              <div class="archive-title">The 5 Questions That Predict Whether a Deal Will Close</div>
+              <div class="archive-meta">Framework · Pipeline qualification</div>
+            </div>
+            <span class="archive-arrow">→</span>
+          </a>
+          <a href="#" class="archive-item">
+            <div class="archive-issue">#04</div>
+            <div class="archive-content">
+              <div class="archive-title">Why More Outreach Is Killing Your Pipeline</div>
+              <div class="archive-meta">Strategy · Lead generation</div>
+            </div>
+            <span class="archive-arrow">→</span>
+          </a>
+          <a href="#" class="archive-item">
+            <div class="archive-issue">#03</div>
+            <div class="archive-content">
+              <div class="archive-title">The Partnership Tier Model: How to Prioritize Every BD Relationship</div>
+              <div class="archive-meta">Framework · Partnerships</div>
+            </div>
+            <span class="archive-arrow">→</span>
+          </a>
+          <a href="#" class="archive-item">
+            <div class="archive-issue">#02</div>
+            <div class="archive-content">
+              <div class="archive-title">The 48-Hour Follow-Up Rule (and Why Most BD Teams Break It)</div>
+              <div class="archive-meta">Quick win · Outreach</div>
+            </div>
+            <span class="archive-arrow">→</span>
+          </a>
+          <a href="#" class="archive-item">
+            <div class="archive-issue">#01</div>
+            <div class="archive-content">
+              <div class="archive-title">What P-Win Means — and Why It Should Drive Every BD Decision</div>
+              <div class="archive-meta">Foundation · Strategy</div>
+            </div>
+            <span class="archive-arrow">→</span>
+          </a>
+        </div>
+        <a href="#" class="archive-all">View full archive <span>→</span></a>
+      </div>
+
+      <!-- Sticky subscribe panel -->
+      <div class="nl-right">
+        <div class="subscribe-panel">
+          <div class="sp-header">
+            <div class="sp-logo">P-WIN <span>MAX</span></div>
+            <div class="sp-tagline">Maximize your probability of winning</div>
+          </div>
+          <div class="sp-body">
+            <ul class="sp-bullets">
+              <li><span class="sp-tick">✦</span>One practical BD framework every week</li>
+              <li><span class="sp-tick">✦</span>Ready-to-use templates & tools</li>
+              <li><span class="sp-tick">✦</span>Strategies for closing more, faster</li>
+              <li><span class="sp-tick">✦</span>Free — published on LinkedIn</li>
+            </ul>
+            <div class="sp-form">
+              <input class="sp-input" type="text" placeholder="First name">
+              <input class="sp-input" type="email" placeholder="Work email">
+              <button class="sp-btn" onclick="handleSubscribe()">Subscribe Free →</button>
+              <div class="sp-or">— or —</div>
+              <button class="sp-magnet-btn" onclick="openModal()">📊 Get the Free Pipeline Tracker</button>
+              <p class="sp-fine">No spam. Unsubscribe anytime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">Incremental Index Solutions</a>
+        <div class="footer-tagline">Business development consulting for leaders who are serious about winning.</div>
+        <div class="footer-nl-name">P-WIN MAX ↗</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#newsletter">P-Win MAX</a>
+        <a href="#" onclick="openModal(); return false;">Free Resources</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#" onclick="openModal(); return false;">Pipeline Tracker (Free)</a>
+        <a href="#" onclick="openModal(); return false;">BD Diagnostic Survey</a>
+        <a href="#">Newsletter Archive</a>
+        <a href="#">LinkedIn Profile</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Incremental Index Solutions. All rights reserved.</span>
+      <span>P-Win MAX is published weekly on LinkedIn · <a href="#">Subscribe</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // Modal
+  function openModal() {
+    document.getElementById('leadModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('leadModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('leadModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Tab switcher
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Form handlers — replace href/action with your Beehiiv / Tally URLs
+  function handleHeroSubscribe() {
+    alert('✓ You\'re in! Check your inbox for the first P-Win MAX issue.\n\n(Connect this button to your Beehiiv subscribe URL to activate.)');
+  }
+  function handleSubscribe() {
+    alert('✓ Subscribed to P-Win MAX!\n\n(Connect this button to your Beehiiv subscribe URL to activate.)');
+  }
+  function handleDownload() {
+    alert('✓ The P-Win Pipeline Tracker is on its way!\n\n(Connect this to your Tally form / Beehiiv embed to activate, then redirect to your Google Drive link.)');
+  }
+  function handleSurvey() {
+    alert('✓ Thanks — your BD Diagnostic is being processed.\n\n(Connect this to your Tally.so survey form to activate lead qualification.)');
+  }
+
+  // Smooth active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'rgba(255,255,255,0.9)'
+        : '';
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
